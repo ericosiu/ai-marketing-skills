@@ -1,6 +1,6 @@
 ---
 name: monday-reel-ideas
-description: A weekly idea run that turns a creator's own outliers and verified outside breakouts into 3 fully scripted short-form video ideas, delivered as one organized doc with source screenshots and reference links. The creator picks by number; nothing posts.
+description: Weekly idea run that turns a creator's outliers and verified outside breakouts into 3 scripted short-form video ideas in one doc. Nothing posts.
 ---
 
 # Monday Reel Ideas
@@ -49,3 +49,18 @@ The full set ships as ONE organized document, never as a chat wall. The chat mes
 - No posting, no scheduling, no DMs. Ideas only.
 - If a data source fails, deliver with what verified and name the gap in one line.
 - Log the run and the creator's picks. The picks log is what step 0 reads next week.
+
+<!-- gateway-cta:start -->
+## Run this skill on live data
+
+This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
+
+- Live services: see the full list in the setup file
+- Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=monday-reel-ideas&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=monday-reel-ideas&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=monday-reel-ideas
+
+Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
+
+Want a team to run this for you? Single Grain or Single Brain can manage it: [talk to us](https://www.singlegrain.com/contact-us/?utm_source=github&utm_medium=skill&utm_campaign=managed&utm_content=monday-reel-ideas)
+<!-- gateway-cta:end -->

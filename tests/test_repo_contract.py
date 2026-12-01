@@ -315,7 +315,12 @@ class TestRepoContract(unittest.TestCase):
             # Check for both Gateway URLs
             mcp_url_pattern = rf'https://gateway\.singlebrain\.com/mcp\?sg_template={re.escape(skill_dir)}(&|$|\s)'
             llms_url_pattern = rf'https://gateway\.singlebrain\.com/llms\.txt\?sg_template={re.escape(skill_dir)}'
+            human_url_pattern = rf'https://gateway\.singlebrain\.com/\?sg_template={re.escape(skill_dir)}(&|$|\s)'
             
+            self.assertIsNotNone(
+                re.search(human_url_pattern, content),
+                f"{skill_dir}/SKILL.md: Missing human sign-up URL https://gateway.singlebrain.com/?sg_template={skill_dir}"
+            )
             self.assertIsNotNone(
                 re.search(mcp_url_pattern, content),
                 f"{skill_dir}/SKILL.md: Missing correct mcp?sg_template={skill_dir} Gateway URL"
@@ -343,7 +348,12 @@ class TestRepoContract(unittest.TestCase):
             
             # Check for Gateway URL with correct sg_template
             mcp_url_pattern = rf'https://gateway\.singlebrain\.com/mcp\?sg_template={re.escape(skill_dir)}'
+            human_url_pattern = rf'https://gateway\.singlebrain\.com/\?sg_template={re.escape(skill_dir)}(&|$|\s)'
             
+            self.assertIsNotNone(
+                re.search(human_url_pattern, content),
+                f"{skill_dir}/README.md: Missing human sign-up URL https://gateway.singlebrain.com/?sg_template={skill_dir}"
+            )
             self.assertIsNotNone(
                 re.search(mcp_url_pattern, content),
                 f"{skill_dir}/README.md: Missing mcp?sg_template={skill_dir} Gateway URL"
@@ -618,11 +628,12 @@ class TestRepoContract(unittest.TestCase):
             
             # Check for tagged Connect URL (not for content-os-portable-starter)
             if skill_dir not in NO_SKILL_ALLOWLIST:
-                connect_url_pattern = rf'https://gateway\.singlebrain\.com/mcp\?sg_template={re.escape(skill_dir)}'
+                # People click this link in a browser, so it must be the sign-up page, not /mcp (405 in a browser)
+                connect_url_pattern = rf'\[Connect\]\(https://gateway\.singlebrain\.com/\?sg_template={re.escape(skill_dir)}(&|\))'
                 
                 self.assertIsNotNone(
                     re.search(connect_url_pattern, content),
-                    f"README.md: Missing tagged Connect URL for '{skill_dir}'"
+                    f"README.md: Missing tagged human Connect URL https://gateway.singlebrain.com/?sg_template={skill_dir} for '{skill_dir}'"
                 )
 
     def test_14_readme_skill_ordering(self):
@@ -942,6 +953,42 @@ class TestRepoContract(unittest.TestCase):
                         self.fail(
                             f".github/workflows/skill-safety.yml: skill-contract section must not use '{tool}'"
                         )
+
+    def test_23_human_gateway_links_not_mcp(self):
+        """Test 23: Human-facing Gateway links use the sign-up page with sg_template, never /mcp or ?ref=."""
+        md_files = [p for p in REPO_ROOT.rglob('*.md') if '.git' not in p.parts]
+        for md_file in md_files:
+            with open(md_file, 'r', encoding='utf-8') as f:
+                content = f.read()
+            rel = md_file.relative_to(REPO_ROOT)
+            # Markdown "Connect" links are clicked by people
+            self.assertIsNone(
+                re.search(r'\[Connect\]\(https://gateway\.singlebrain\.com/mcp', content),
+                f"{rel}: [Connect] link points at /mcp; use https://gateway.singlebrain.com/?sg_template=<slug>"
+            )
+            # Old CTA label that sent people to /mcp
+            self.assertIsNone(
+                re.search(r'^- Connect: https://gateway\.singlebrain\.com/mcp', content, re.M),
+                f"{rel}: '- Connect:' line points at /mcp; use '- Sign up (people, opens in a browser):' with the sign-up page"
+            )
+            # Any /mcp URL must be labeled for agents on the same line
+            for line in content.splitlines():
+                if 'gateway.singlebrain.com/mcp' in line:
+                    self.assertRegex(
+                        line, r'(?i)agent|AddMcpServer|mcp_servers|"url"',
+                        f"{rel}: /mcp URL on a line not labeled for agents: {line.strip()[:120]}"
+                    )
+            # Tag with sg_template only
+            self.assertIsNone(
+                re.search(r'gateway\.singlebrain\.com/[^\s)]*[?&]ref=', content),
+                f"{rel}: Gateway link uses ?ref=; use sg_template only"
+            )
+            # Every /?sg_template= link carries a valid slug
+            for m in re.finditer(r'https://gateway\.singlebrain\.com/\?sg_template=([^&\s)`]+)', content):
+                self.assertRegex(
+                    m.group(1), r'^([a-z0-9]+(-[a-z0-9]+)*|<slug>)$',
+                    f"{rel}: invalid sg_template slug '{m.group(1)}'"
+                )
 
 
 def main():

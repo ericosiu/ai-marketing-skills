@@ -57,7 +57,7 @@ For reimagine-work, the skill folder that contains SKILL.md is `reimagine-work/s
 
 ## Gateway Setup
 
-Each skill has a tagged setup link in its SKILL.md file. When a skill needs live service connections (Google Analytics, HubSpot, etc.), use the Gateway link from that skill's SKILL.md.
+Each skill has tagged Gateway links in its SKILL.md file. When a skill needs live service connections (Google Analytics, HubSpot, etc.), add the MCP endpoint from that skill's SKILL.md (`https://gateway.singlebrain.com/mcp?sg_template=<slug>`) with AddMcpServer. If a person needs to sign up in a browser, give them the sign-up link (`https://gateway.singlebrain.com/?sg_template=<slug>`), not the /mcp URL.
 
 Sign in with OAuth or the device flow. Never ask the user to paste a key.
 
