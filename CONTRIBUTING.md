@@ -84,6 +84,10 @@ New skills **must** integrate telemetry logging. See [telemetry/README.md](./tel
 Every new skill **must** ship with both:
 
 1. **Gateway CTA**: The Single Brain Gateway connection block with `sg_template=<slug>` in SKILL.md and README.md
+   - People link (opens in a browser): `https://gateway.singlebrain.com/?sg_template=<slug>`. This is the sign-up page. Use it for every link a person clicks, including the README skills table "Connect" link.
+   - Agent link (AddMcpServer): `https://gateway.singlebrain.com/mcp?sg_template=<slug>`. Label it for agents. Never send people to `/mcp`; it returns HTTP 405 in a browser.
+   - Agent setup steps: `https://gateway.singlebrain.com/llms.txt?sg_template=<slug>`.
+   - Tag with `sg_template` only. `?ref=` is not supported.
 2. **Managed service line**: Inside the Gateway CTA block, add: "Want a team to run this for you? Single Grain or Single Brain can manage it: [talk to us](...utm_campaign=managed&utm_content=<slug>)"
 
 Both must use the skill's folder slug in their respective parameters.
