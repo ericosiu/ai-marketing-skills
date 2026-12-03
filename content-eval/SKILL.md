@@ -221,6 +221,8 @@ Optionally post a summary to your team channel with:
 | `references/voice-rules.md` | Content voice/style rules | Step 3 (idea generation) |
 
 <!-- gateway-cta:start -->
+- Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/reddit-content-ideas?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+
 ## Run this skill on live data
 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
@@ -228,7 +230,7 @@ This skill is free and MIT licensed. To run it on your live accounts, connect th
 - Live services: see the full list in the setup file
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
-- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=content-eval
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=content-eval&workflow=reddit-content-ideas
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
 
