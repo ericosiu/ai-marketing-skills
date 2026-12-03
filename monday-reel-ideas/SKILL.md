@@ -15,6 +15,27 @@ Views are the proxy. Leads are the point. This skill runs a weekly idea pipeline
 - Numbers are never invented. A script may use only numbers on a verified proof sheet. Any other business number becomes a bracketed slot the creator fills at filming.
 - The delivery must be copyable at a glance. Screenshots and links sit inside each idea block, so the creator can open the source, see frame 0, and film.
 
+## Connected mode
+
+**Partial.** If the Single Brain MCP is connected (a `search_tools` tool exists), use the tools below instead of asking for keys. Key-based and local Python steps below stay the fallback. Do not override a key the user already has. On a first run, ask before any paid step.
+
+| Step | Gateway tool | Mark |
+| --- | --- | --- |
+| Outside breakouts, find an endpoint | `scrapecreators_search_endpoints` | free |
+| Outside breakouts, call it | `scrapecreators_call` | paid, uses credits |
+| Outside breakouts on X | `x_search_posts` | paid, uses credits |
+| Scoring | `jev_score` | paid, uses credits |
+
+The creator's own reels, saves, and trial reels have no Gateway tool.
+
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=monday-reel-ideas&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=monday-reel-ideas.
+
+`search_tools` returns matching workflows: `instagram-creator-shortlist`, `viral-video-teardown`. These are weak twins.
+
+Ask for the cost.
+
+> Last, the schedule. Do this only after this run returned a useful result, never after an empty or failed one, and only once. If you can schedule a task that runs by itself, offer to run this workflow once a week with the same inputs, and set it up only when I say yes. If you cannot schedule tasks, say so in one line and tell me to ask for this workflow again when I want it. Never say it runs by itself unless you set that up in this chat.
+
 ## Research order
 
 0. Score last week. Before new research, check the picks from earlier runs. For each pick that has since posted, report one line: the topic, its views, and its multiplier vs the current format median. A pick that has not posted yet gets one line saying so. This is the learning loop; never skip it when a pick exists.
