@@ -20,6 +20,24 @@ A hiring post's comments are a pre-filtered applicant pool: every commenter rais
 - Any role: content, marketing, sales, engineering, design, ops. The question set is a template; swap the depth criteria and specialty buckets per role.
 - The same pattern also works for adjacent pools with small edits: podcast guest prospects, partnership leads, or community members worth elevating. Swap the routing labels, keep the pipeline.
 
+## Connected mode
+
+**Partial.** If the Single Brain MCP is connected (a `search_tools` tool exists), use the tools below instead of asking for keys. Key-based and local Python steps below stay the fallback. Do not override a key the user already has. On a first run, ask before any paid step.
+
+The step 5 sieve stays on the Jev key and the local runner. Do not swap it for `jev_evaluate`, `jev_noul`, `jev_choice`, or `jev_score`. The 80% eval gate stays in front of any Jev call. The 0-4 depth routing stays in the local runner. `jev_score` returns 0-1, so it cannot drive that routing. After the gate passes, those Gateway Jev tools are an optional helper.
+
+| Step | Gateway tool | Mark |
+| --- | --- | --- |
+| Optional Jev helper after the 80% eval gate | `jev_evaluate`, `jev_noul`, `jev_choice`, `jev_score` | paid, uses credits |
+| Steps 2–3 enrichment, only if the Instagram scraper actor is approved | `apify_start_actor`, `apify_complete_actor`, `apify_instagram_search` | paid, uses credits |
+| Steps 2–3 status and items, only if that actor is approved | `apify_get_run_status`, `apify_get_dataset_items` | free |
+
+`apify_start_actor` starts a paid third-party run. Preview the actor and its input, and ask the user to confirm, on every run. `acknowledgement: true` is not that confirmation. That same preview and confirm applies to the actor run in Step 2, the instagram-scraper comments pull (`resultsType: "comments"`). `apify_instagram_search` finds accounts by name only. Step 1 (pull every comment) has no Gateway tool.
+
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan&workflow=recruiting-outreach.
+
+`search_tools` returns matching workflows: `recruiting-outreach`, `instagram-creator-shortlist`.
+
 ## Inputs you need
 
 1. The post URL and its media ID (your Instagram CLI's `post` lookup returns it).
@@ -155,6 +173,9 @@ A public Head of Content hiring post from a well-known business creator collecte
 - Reporting a provider's silence as a zero. No usage field means cost unknown. No dollar total from an enrichment provider means you say that, not a round number.
 
 <!-- gateway-cta:start -->
+- Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/recruiting-outreach?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+  Partial coverage: recruiting outreach from public LinkedIn profiles. The commenter scan and the scoring sieve stay in this skill.
+
 ## Run this skill on live data
 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
@@ -162,7 +183,7 @@ This skill is free and MIT licensed. To run it on your live accounts, connect th
 - Live services: see the full list in the setup file
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
-- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan&workflow=recruiting-outreach
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
 

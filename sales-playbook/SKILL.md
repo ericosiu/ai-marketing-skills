@@ -30,6 +30,20 @@ Use this skill when:
 - Training sales reps on proven pricing patterns and objection handling
 - Upselling existing deals by identifying missed value levers
 
+## Connected mode
+
+If the Single Brain MCP is connected (a `search_tools` tool exists), use the tools below instead of asking for keys. Key-based and local Python steps below stay the fallback. Do not override a key the user already has. On a first run, ask before any paid step.
+
+| Step | Gateway tool | Mark |
+| --- | --- | --- |
+| Pre-call briefing | `dataforseo_domain_overview`, `dataforseo_domain_competitors`, `dataforseo_ranked_keywords` | paid, uses credits |
+| Call analyzer | `gong_get_transcript` | free |
+| Model call (paid only; never a replacement for the user's AI key) | `llm_chat` | paid, uses credits |
+
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=sales-playbook&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=sales-playbook&workflow=pre-call-brief.
+
+`search_tools` returns matching workflows: `competitor-snapshot`, `pre-call-brief`.
+
 ## Tools
 
 ### Pre-Call Preparation
@@ -86,6 +100,8 @@ The call analyzer scores calls against these criteria:
 - No other external dependencies
 
 <!-- gateway-cta:start -->
+- Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/pre-call-brief?sg_template=sales-playbook&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+
 ## Run this skill on live data
 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
@@ -93,7 +109,7 @@ This skill is free and MIT licensed. To run it on your live accounts, connect th
 - Live services: see the full list in the setup file
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=sales-playbook&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=sales-playbook&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
-- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=sales-playbook
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=sales-playbook&workflow=pre-call-brief
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
 
