@@ -28,11 +28,11 @@ The step 5 sieve stays on the Jev key and the local runner. Do not swap it for `
 
 | Step | Gateway tool | Mark |
 | --- | --- | --- |
-| Step 5 sieve, optional helper after the 80% eval gate | `jev_evaluate`, `jev_noul`, `jev_choice`, `jev_score` | paid, uses credits |
+| Optional Jev helper after the 80% eval gate | `jev_evaluate`, `jev_noul`, `jev_choice`, `jev_score` | paid, uses credits |
 | Steps 2–3 enrichment, only if the Instagram scraper actor is approved | `apify_start_actor`, `apify_complete_actor`, `apify_instagram_search` | paid, uses credits |
 | Steps 2–3 status and items, only if that actor is approved | `apify_get_run_status`, `apify_get_dataset_items` | free |
 
-`apify_start_actor` starts a paid third-party run. Preview the actor and its input, and ask the user to confirm, on every run. `acknowledgement: true` is not that confirmation. `apify_instagram_search` finds accounts by name only. Step 1 (pull every comment) has no Gateway tool.
+`apify_start_actor` starts a paid third-party run. Preview the actor and its input, and ask the user to confirm, on every run. `acknowledgement: true` is not that confirmation. That same preview and confirm applies to the actor run in Step 2, the instagram-scraper comments pull (`resultsType: "comments"`). `apify_instagram_search` finds accounts by name only. Step 1 (pull every comment) has no Gateway tool.
 
 If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan.
 

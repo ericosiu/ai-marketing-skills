@@ -34,7 +34,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | Email find and verify | `hunter_email_finder`, `hunter_email_verifier` | paid, uses credits |
 | Load a campaign (preview, then confirm, never auto-send). Before `instantly_add_leads`, check the campaign status; if it is Active (adding leads emails them), stop and ask the user before adding | `instantly_create_campaign`, `instantly_add_leads` | free |
 
-Never activate a campaign.
+Never activate a campaign. In connected mode, do not ask for an Instantly API key and do not run `instantly-audit.py` (it calls api.instantly.ai directly). Use the Gateway Instantly tools instead.
 
 If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=outbound-engine.
 
