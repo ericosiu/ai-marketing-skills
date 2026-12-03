@@ -34,7 +34,7 @@ The step 5 sieve stays on the Jev key and the local runner. Do not swap it for `
 
 `apify_start_actor` starts a paid third-party run. Preview the actor and its input, and ask the user to confirm, on every run. `acknowledgement: true` is not that confirmation. That same preview and confirm applies to the actor run in Step 2, the instagram-scraper comments pull (`resultsType: "comments"`). `apify_instagram_search` finds accounts by name only. Step 1 (pull every comment) has no Gateway tool.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan&workflow=recruiting-outreach.
 
 `search_tools` returns matching workflows: `recruiting-outreach`, `instagram-creator-shortlist`.
 

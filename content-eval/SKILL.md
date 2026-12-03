@@ -31,7 +31,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | Sales calls | `gong_list_calls`, `gong_get_call_analysis` | free |
 | Calendar | `google_calendar_list_events` | free |
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=content-eval.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=content-eval&workflow=reddit-content-ideas.
 
 `search_tools` returns matching workflows: `reddit-content-ideas`.
 
