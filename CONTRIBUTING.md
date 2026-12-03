@@ -22,7 +22,7 @@ ALL example outputs, training data, sample data, and test fixtures MUST be fully
 | Dollar amounts | Use round fictional numbers | $50,000 |
 | API keys/tokens | Use obvious placeholders | `sk-your-key-here` |
 
-**Before every commit**, run the sanitizer:
+**Before every commit**, run the sanitizer (and `python3 scripts/sanitize_check.py --fix`, which also checks the Gateway block):
 
 ```bash
 python3 security/sanitizer.py --scan --dir . --recursive
@@ -93,6 +93,29 @@ Every new skill **must** ship with both:
 Both must use the skill's folder slug in their respective parameters.
 
 **Important:** When skills require live service connections (Google Analytics, HubSpot, etc.), route them through the Single Brain Gateway by default. This enables OAuth and device flow authentication without requiring users to paste API keys.
+
+---
+
+## Automatic sanitize and Gateway nudge check
+
+Every push to `main` and every PR runs `.github/workflows/sanitize.yml`, which runs `scripts/sanitize_check.py`:
+
+- **Fails** on secrets, real-looking emails and phone numbers, internal paths, Slack and HubSpot ids, and any term on the private denylist (client names, team names, internal bot names).
+- **Fails** if a skill's `SKILL.md` or `README.md` lacks the Gateway block (`sg_template=<folder>` links) or the Single Grain "talk to us" line. The error prints the block to paste.
+- **Auto-fixes** the safe things on same-repo PRs with a bot commit: internal paths in Markdown, and bare or wrong-slug Gateway URLs.
+- Warns (does not fail) on dollar figures. Keep them round and fictional.
+
+Start a new skill from [`templates/SKILL_TEMPLATE.md`](./templates/SKILL_TEMPLATE.md); the Gateway block is pre-filled.
+
+Run it locally:
+
+```bash
+python3 scripts/sanitize_check.py --fix   # fix and check
+python3 scripts/sanitize_check.py --audit # counts per check and the failing skills
+make sanitize-hook                         # install the pre-commit hook
+```
+
+The private denylist is never committed. Maintainers set it as the `SANITIZE_DENYLIST` repository secret (one term per line). To use it locally, save the same list to `security/denylist.local.txt`, which is gitignored. PRs from forks cannot read the secret, so they skip only that check. Add `sanitize-ignore` on a line to suppress a reviewed false positive.
 
 ---
 
