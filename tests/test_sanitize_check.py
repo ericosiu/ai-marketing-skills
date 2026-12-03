@@ -76,5 +76,24 @@ class TestLeakRules(unittest.TestCase):
         self.assertEqual([(r, ln) for r, _, ln in fails], [("email", 1)])
 
 
+class TestHashedDenylist(unittest.TestCase):
+    def test_hash_roundtrip(self):
+        d = Path(tempfile.mkdtemp())
+        src, out = d / "terms.txt", d / "denylist.sha256"
+        src.write_text("# comment\nAcme Rocket Co\nBot Improver\n")
+        n = sc.build_hash_file(src, out)
+        self.assertEqual(n, 2)
+        self.assertNotIn("rocket", out.read_text().lower())
+        old = sc.HASH_FILE
+        sc.HASH_FILE = out
+        try:
+            dl = sc.load_denylist()
+        finally:
+            sc.HASH_FILE = old
+        self.assertTrue(dl.search("we signed Acme Rocket Co last week"))
+        self.assertTrue(dl.search("the bot-improver agent"))
+        self.assertFalse(dl.search("a rocket improver for bots"))
+
+
 if __name__ == "__main__":
     unittest.main()

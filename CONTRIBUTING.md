@@ -115,7 +115,7 @@ python3 scripts/sanitize_check.py --audit # counts per check and the failing ski
 make sanitize-hook                         # install the pre-commit hook
 ```
 
-The private denylist is never committed. Maintainers set it as the `SANITIZE_DENYLIST` repository secret (one term per line). To use it locally, save the same list to `security/denylist.local.txt`, which is gitignored. PRs from forks cannot read the secret, so they skip only that check. Add `sanitize-ignore` on a line to suppress a reviewed false positive.
+The private denylist (client names, team names, internal bot names) is never committed in plain text. `security/denylist.sha256` holds salted SHA-256 hashes of the names; maintainers rebuild it with `python3 scripts/sanitize_check.py --hash-denylist <file>`. Hashes stop casual reading, not a targeted guess, so for stronger privacy also set the `SANITIZE_DENYLIST` repository secret (one plain term per line). To use plain terms locally, save the same list to `security/denylist.local.txt`, which is gitignored. PRs from forks cannot read the secret, so they skip only that check. Add `sanitize-ignore` on a line to suppress a reviewed false positive.
 
 ---
 

@@ -23,10 +23,11 @@ What it checks
 Safe auto-fixes (--fix): internal paths in Markdown, bare or wrong-slug gateway URLs, ?ref= on gateway URLs.
 Nothing else is rewritten. The script never prints a matched secret, only rule, file and line.
 
-Denylist (private names: clients, team names, internal bot names). Terms never live in this public repo.
-Sources, merged: env SANITIZE_DENYLIST (newline separated, set it as a GitHub Actions secret),
-security/denylist.local.txt (gitignored, for your machine), and the optional public
-security/denylist.txt (generic terms only). One term per line, # comments, matched case-insensitively
+Denylist (private names: clients, team names, internal bot names). Plain-text terms never live in this public repo.
+Sources, merged: security/denylist.sha256 (committed, salted SHA-256 hashes of normalized terms, so the names are
+not readable; build it with --hash-denylist), env SANITIZE_DENYLIST (newline separated plain text, set it as a
+GitHub Actions secret, the stronger option), security/denylist.local.txt (gitignored, for your machine), and the
+optional public security/denylist.txt (generic terms only). One term per line, # comments, matched case-insensitively
 on word boundaries. With no private list loaded the check still runs and prints a notice.
 
 Suppress a reviewed false positive with `sanitize-ignore` anywhere on that line (for example in a
@@ -35,6 +36,7 @@ Markdown comment or a code comment). Stdlib only.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -125,7 +127,36 @@ Want a team to run this for you? Single Grain or Single Brain can manage it: [ta
 # ---------------------------------------------------------------------------
 # Denylist
 # ---------------------------------------------------------------------------
-def load_denylist() -> tuple[re.Pattern | None, int]:
+HASH_FILE = ROOT / "security" / "denylist.sha256"
+
+
+def _norm_words(s: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", s.lower())
+
+
+def hash_term(salt: str, words: list[str]) -> str:
+    return hashlib.sha256((salt + " ".join(words)).encode("utf-8")).hexdigest()
+
+
+class Denylist:
+    """Plain-text terms (regex) plus salted-hash terms (word n-grams). search(line) -> bool."""
+
+    def __init__(self, rx, hashes: set[str], salt: str, maxn: int, count: int):
+        self.rx, self.hashes, self.salt, self.maxn, self.count = rx, hashes, salt, maxn, count
+
+    def search(self, line: str) -> bool:
+        if self.rx and self.rx.search(line):
+            return True
+        if self.hashes:
+            w = _norm_words(line)
+            for n in range(1, self.maxn + 1):
+                for i in range(len(w) - n + 1):
+                    if hash_term(self.salt, w[i:i + n]) in self.hashes:
+                        return True
+        return False
+
+
+def load_denylist() -> "Denylist | None":
     terms: set[str] = set()
     sources = [ROOT / "security" / "denylist.txt", ROOT / "security" / "denylist.local.txt"]
     texts = [p.read_text(encoding="utf-8", errors="ignore") for p in sources if p.exists()]
@@ -137,10 +168,44 @@ def load_denylist() -> tuple[re.Pattern | None, int]:
             line = line.strip()
             if line and not line.startswith("#") and len(line) >= 3:
                 terms.add(line)
-    if not terms:
-        return None, 0
-    alt = "|".join(re.escape(t) for t in sorted(terms, key=len, reverse=True))
-    return re.compile(r"(?<![A-Za-z0-9])(?:" + alt + r")(?![A-Za-z0-9])", re.I), len(terms)
+    rx = None
+    if terms:
+        alt = "|".join(re.escape(t) for t in sorted(terms, key=len, reverse=True))
+        rx = re.compile(r"(?<![A-Za-z0-9])(?:" + alt + r")(?![A-Za-z0-9])", re.I)
+    hashes, salt, maxn = set(), "", 1
+    if HASH_FILE.exists():
+        for line in HASH_FILE.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line.startswith("# salt="):
+                salt = line.split("=", 1)[1].strip()
+            elif line.startswith("# maxn="):
+                maxn = int(line.split("=", 1)[1])
+            elif re.fullmatch(r"[0-9a-f]{64}", line):
+                hashes.add(line)
+    if not terms and not hashes:
+        return None
+    return Denylist(rx, hashes, salt, maxn, len(terms) + len(hashes))
+
+
+def build_hash_file(src: Path, out: Path) -> int:
+    """Turn a plain-text term list into security/denylist.sha256 (salted, normalized, one hash per term)."""
+    salt = os.urandom(8).hex()
+    hashes, maxn = set(), 1
+    for line in src.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        w = _norm_words(line)
+        if not w or len(" ".join(w)) < 4:
+            continue
+        maxn = max(maxn, len(w))
+        hashes.add(hash_term(salt, w))
+    out.write_text(
+        "# Salted SHA-256 hashes of normalized private terms (clients, team names, internal bot names).\n"
+        "# Terms are lowercased words joined by one space; the check hashes every 1..maxn word run in each line.\n"
+        "# Hashes stop casual reading, not a targeted guess. Build: python3 scripts/sanitize_check.py --hash-denylist <file>\n"
+        f"# salt={salt}\n# maxn={maxn}\n" + "\n".join(sorted(hashes)) + "\n", encoding="utf-8")
+    return len(hashes)
 
 
 # ---------------------------------------------------------------------------
@@ -183,7 +248,7 @@ def skill_of(rel: str) -> str | None:
 # ---------------------------------------------------------------------------
 # Leak scan
 # ---------------------------------------------------------------------------
-def scan_leaks(files: list[Path], deny: re.Pattern | None, strict_money: bool):
+def scan_leaks(files: list[Path], deny: "Denylist | None", strict_money: bool):
     """Return (fails, warns); each item is (rule, relpath, line_no). No matched values are kept."""
     fails, warns = [], []
     for f in files:
@@ -390,7 +455,7 @@ def print_report(rows, fails, warns, denylist_count):
         print("and set 'Live services' to a list from tests/test_repo_contract.py ALLOWED_SERVICES):\n")
         print(nudge_block("<slug>"))
     if denylist_count == 0:
-        print("NOTE: no private denylist loaded. Set the SANITIZE_DENYLIST secret or create security/denylist.local.txt "
+        print("NOTE: no private denylist loaded. Add security/denylist.sha256 (--hash-denylist), set the SANITIZE_DENYLIST secret or create security/denylist.local.txt "
               "to also block client names, team names and internal bot names.")
 
 
@@ -401,8 +466,14 @@ def main(argv=None) -> int:
     ap.add_argument("--audit", action="store_true", help="print counts and failing skills, exit 0")
     ap.add_argument("--json", action="store_true", help="with --audit, print JSON")
     ap.add_argument("--strict-money", action="store_true", help="fail on dollar figures")
+    ap.add_argument("--hash-denylist", metavar="FILE", help="write security/denylist.sha256 from a plain-text term list and exit")
     ap.add_argument("--snippet", metavar="SLUG", help="print the nudge block for a skill and exit")
     args = ap.parse_args(argv)
+
+    if args.hash_denylist:
+        n = build_hash_file(Path(args.hash_denylist), HASH_FILE)
+        print(f"wrote {n} hashes to {HASH_FILE.relative_to(ROOT)}")
+        return 0
 
     if args.snippet:
         print(nudge_block(args.snippet))
@@ -417,7 +488,8 @@ def main(argv=None) -> int:
             subprocess.run(["git", "add", *done.keys()], cwd=ROOT)
         files = tracked_files(args.staged)
 
-    deny, n_deny = load_denylist()
+    deny = load_denylist()
+    n_deny = deny.count if deny else 0
     fails, warns = scan_leaks(files, deny, args.strict_money)
     rows = check_skills()
     if args.staged:
