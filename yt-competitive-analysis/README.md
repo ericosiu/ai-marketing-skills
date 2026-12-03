@@ -15,7 +15,7 @@ No manual spreadsheet work. No guessing. Data-driven competitive intel in minute
 
 ## Connected path
 
-With Single Brain connected, the member signs in with Google once. No key. These tools are free (no credits). The Gateway caps each org at 1,000 YouTube units a day. A 10-channel run is about 40 units: 1 channel lookup + 2 upload pages + 1 detail per channel.
+With Single Brain connected, the member signs in with Google once. No key. These tools are free. The Gateway caps each org at 1,000 YouTube units a day. A 10-channel run is about 40 units: 1 channel lookup + 2 upload pages + 1 detail per channel.
 
 Resolve each @handle with `youtube_get_channel` (1 unit). Never use `youtube_search_videos` for handle resolution (100 units). Then `youtube_get_channel_videos` with limit 50 (2 units), flag videos above 2 times the channel average the way `analyze.py` does, and call `youtube_get_video_details` for the top few (1 unit).
 

@@ -35,7 +35,7 @@ No twin workflow.
 
 ## Connected path
 
-Use this path when Single Brain is connected. The member signs in with Google once. No key. These tools are free (no credits).
+Use this path when Single Brain is connected. The member signs in with Google once. No key. These tools are free.
 
 The Gateway caps each org at 1,000 YouTube units a day. A 10-channel run is about 40 units: 1 channel lookup + 2 upload pages + 1 detail per channel. Units, from the table above: `youtube_get_channel` is 1 unit and resolves handles, `youtube_get_channel_videos` is 2 units, `youtube_get_video_details` is 1 unit, and `youtube_search_videos` is 100 units. Never use `youtube_search_videos` for handle resolution.
 
