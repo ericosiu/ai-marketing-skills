@@ -62,16 +62,18 @@ The script:
 2. Parses each file into structured data
 3. Computes all KPIs (see `references/metrics-guide.md` for definitions and healthy ranges)
 4. Loads prior period from history for MoM comparison
-5. Saves current period to history
+5. Saves the current period to `./data/history/<period>.json`
 6. Outputs formatted executive summary to stdout
 
 #### 3. Scenario Modeling (Optional)
 
-After running the CFO analysis, model base/bull/bear scenarios:
+After the CFO analysis, model base/bull/bear scenarios from the history file it wrote:
 
 ```bash
-python3 scripts/scenario-modeler.py --input ./data/financial-latest.json
+python3 scripts/scenario-modeler.py --input ./data/history/YYYY-MM.json
 ```
+
+`cfo-analyzer.py` writes `./data/history/<period>.json` (`--history` defaults to `./data/history/`). `<period>` is `YYYY-MM`: the `--period` value, otherwise the end month in the export header (`January, 2025-December, 2025` becomes `2025-12`), otherwise the current month.
 
 This generates 12-month projections for:
 - **Base case** — current trajectory continues
@@ -139,8 +141,8 @@ If the codebase was built with AI assistance, calculate value per AI hour using 
 
 This skill is free and MIT licensed. QuickBooks analysis stays on the local exports this skill already uses.
 
-- Live services: Stripe
-- Free: Stripe revenue and Sheets. First calls: `stripe_revenue_summary`, then `google_sheets_read`.
+- Live services: Stripe, Google Workspace
+- Free: Stripe, Google Workspace. First calls: `stripe_revenue_summary`, then `google_sheets_read`.
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=finance-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=finance-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=finance-ops

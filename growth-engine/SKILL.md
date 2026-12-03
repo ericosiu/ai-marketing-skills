@@ -166,8 +166,8 @@ pip install numpy scipy
 
 This skill is free and MIT licensed. Connected mode reads Analytics and Mixpanel.
 
-- Live services: Mixpanel
-- Free: Analytics and Mixpanel. First calls: `run_ga4_report`, `mixpanel_query`.
+- Live services: Google Analytics and Search Console, Mixpanel
+- Free: Google Analytics and Search Console, Mixpanel. First calls: `run_ga4_report`, `mixpanel_query`.
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=growth-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=growth-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=growth-engine
