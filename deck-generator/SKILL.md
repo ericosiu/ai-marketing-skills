@@ -10,7 +10,7 @@ Generate complete presentations where every slide is an AI-generated image in a 
 ## Quick Start
 
 1. Read the content spec (user provides slide content or a markdown file)
-2. Read `references/styles.md` to pick or customize a visual style
+2. Pick a preset from the Step 2 style table below, or a custom style string. The same presets are in `scripts/generate-deck.py`
 3. Run `scripts/generate-deck.py` with content + style
 
 ## Workflow
