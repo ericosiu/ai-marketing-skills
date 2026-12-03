@@ -191,7 +191,7 @@ Adjust targets based on niche and offer. Cold traffic to a free audit converts d
 
 <!-- gateway-cta:start -->
 - Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/lead-list-builder?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
-  No account needed.
+  No account connection needed. It reads public data.
 
 ## Run this skill on live data
 
