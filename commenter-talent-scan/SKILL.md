@@ -24,13 +24,15 @@ A hiring post's comments are a pre-filtered applicant pool: every commenter rais
 
 **Partial.** If the Single Brain MCP is connected (a `search_tools` tool exists), use the tools below instead of asking for keys. Key-based and local Python steps below stay the fallback. Do not override a key the user already has. On a first run, ask before any paid step.
 
+The step 5 sieve stays on the Jev key and the local runner. Do not swap it for `jev_evaluate`, `jev_noul`, `jev_choice`, or `jev_score`. The 80% eval gate stays in front of any Jev call. The 0-4 depth routing stays in the local runner. `jev_score` returns 0-1, so it cannot drive that routing. After the gate passes, those Gateway Jev tools are an optional helper.
+
 | Step | Gateway tool | Mark |
 | --- | --- | --- |
-| Step 5 sieve | `jev_evaluate`, `jev_noul`, `jev_choice`, `jev_score` | paid, uses credits |
+| Step 5 sieve, optional helper after the 80% eval gate | `jev_evaluate`, `jev_noul`, `jev_choice`, `jev_score` | paid, uses credits |
 | Steps 2–3 enrichment, only if the Instagram scraper actor is approved | `apify_start_actor`, `apify_complete_actor`, `apify_instagram_search` | paid, uses credits |
 | Steps 2–3 status and items, only if that actor is approved | `apify_get_run_status`, `apify_get_dataset_items` | free |
 
-`apify_start_actor` starts a run (acknowledgement: true). `apify_instagram_search` finds accounts by name only. Ask before any paid Apify step on a first run. Step 1 (pull every comment) has no Gateway tool.
+`apify_start_actor` starts a paid third-party run. Preview the actor and its input, and ask the user to confirm, on every run. `acknowledgement: true` is not that confirmation. `apify_instagram_search` finds accounts by name only. Step 1 (pull every comment) has no Gateway tool.
 
 If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan.
 

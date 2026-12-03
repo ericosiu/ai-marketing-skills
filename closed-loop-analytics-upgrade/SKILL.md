@@ -28,7 +28,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | SEO readback | `run_gsc_query`, `run_ga4_report` | free |
 | Revenue readback | `hubspot_search_deals`, `gong_list_calls`, `instantly_get_campaign_analytics` | free |
 | X | `x_search_posts` | paid, uses credits |
-| YouTube views, likes and comments only | `youtube_my_videos`, `youtube_get_video_details` | free |
+| YouTube views, likes and comments only (`youtube_my_videos` 3 units, `youtube_get_video_details` 1 unit) | `youtube_my_videos`, `youtube_get_video_details` | free |
 
 CTR, retention and watch time are not available.
 

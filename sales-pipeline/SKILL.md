@@ -40,7 +40,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | Deal resurrector | `hubspot_search_deals`, `hubspot_list_recent_deals`, `hubspot_query` | free |
 | Trigger prospector, in place of BRAVE_API_KEY | `exa_search`, `perplexity_chat`, `apollo_news_search` | paid, uses credits |
 | Suppression | `instantly_search_campaigns_by_lead_email` | free |
-| Enrol (preview, then confirm, never auto-send) | `instantly_add_leads` | free |
+| Enrol (preview, then confirm, never auto-send). Before `instantly_add_leads`, check the campaign status; if it is Active (adding leads emails them), stop and ask the user before adding | `instantly_add_leads` | free |
 
 The RB2B webhook router and the Postgres ICP learner stay local. Never activate a campaign.
 

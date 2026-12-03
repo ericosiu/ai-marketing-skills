@@ -25,7 +25,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 | Step | Gateway tool | Mark |
 | --- | --- | --- |
-| Competitive scan: resolve an @handle (1 unit, cheaper than search), uploads, outlier detail, topic search (100 units, use sparingly) | `youtube_get_channel`, `youtube_get_channel_videos`, `youtube_get_video_details`, `youtube_search_videos` | free |
+| Competitive scan: resolve an @handle (1 unit, cheaper than search), uploads (2 units), outlier detail (1 unit), topic search (100 units, use sparingly) | `youtube_get_channel`, `youtube_get_channel_videos`, `youtube_get_video_details`, `youtube_search_videos` | free |
 | Reddit topics | `apify_reddit_search` | paid, uses credits |
 | Demand | `dataforseo_keyword_volume` | paid, uses credits |
 | Sales calls | `gong_list_calls`, `gong_get_call_analysis` | free |

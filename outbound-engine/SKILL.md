@@ -32,7 +32,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | 1B campaigns and analytics | `instantly_list_campaigns`, `instantly_get_campaign_analytics` | free |
 | ICP people | `find_people` | paid, uses credits |
 | Email find and verify | `hunter_email_finder`, `hunter_email_verifier` | paid, uses credits |
-| Load a campaign (preview, then confirm, never auto-send) | `instantly_create_campaign`, `instantly_add_leads` | free |
+| Load a campaign (preview, then confirm, never auto-send). Before `instantly_add_leads`, check the campaign status; if it is Active (adding leads emails them), stop and ask the user before adding | `instantly_create_campaign`, `instantly_add_leads` | free |
 
 Never activate a campaign.
 

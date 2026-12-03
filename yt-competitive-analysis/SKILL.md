@@ -21,8 +21,8 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | Step | Gateway tool | Mark |
 | --- | --- | --- |
 | Resolve an @handle (1 unit, cheaper than search) | `youtube_get_channel` | free |
-| Uploads | `youtube_get_channel_videos` | free |
-| Outlier detail | `youtube_get_video_details` | free |
+| Uploads (2 units) | `youtube_get_channel_videos` | free |
+| Outlier detail (1 unit) | `youtube_get_video_details` | free |
 | Topic search (100 units, use sparingly) | `youtube_search_videos` | free |
 
 If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=yt-competitive-analysis&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=yt-competitive-analysis.

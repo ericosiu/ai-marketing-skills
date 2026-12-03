@@ -26,7 +26,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | Account research in the CRM | `hubspot_search_companies`, `hubspot_search_contacts`, `hubspot_search_deals` | free |
 | Cascade enrichment | `apollo_people_enrich`, `hunter_email_finder`, `hunter_email_verifier` | paid, uses credits |
 | Pipeline search and verify | `find_people`, `hunter_email_verifier` | paid, uses credits |
-| Pipeline enrol (preview, then confirm, never auto-send) | `instantly_add_leads` | free |
+| Pipeline enrol (preview, then confirm, never auto-send). Before `instantly_add_leads`, check the campaign status; if it is Active (adding leads emails them), stop and ask the user before adding | `instantly_add_leads` | free |
 | Inbound | `hubspot_search_contacts` | free |
 
 BuiltWith stays local. Never activate a campaign.
