@@ -66,6 +66,8 @@ python3 analyze.py "$YOUTUBE_API_KEY" --set both --output console
 
 ## Channel Analytics Feedback Loop
 
+Via the Gateway you get views, likes and comments only. CTR and retention need YouTube Studio.
+
 Competitive analysis is only half the loop. When you have access to the channel's own analytics, compare candidate packaging against actual performance after publish.
 
 Before recommending a package:

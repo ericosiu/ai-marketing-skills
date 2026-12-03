@@ -135,11 +135,12 @@ If the codebase was built with AI assistance, calculate value per AI hour using 
 - Search for CURRENT year market rates, don't use stale data
 
 <!-- gateway-cta:start -->
-## Run this skill on live data
+## Optional: connect Single Brain for Stripe revenue and Sheets
 
-This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
+This skill is free and MIT licensed. QuickBooks analysis stays on the local exports this skill already uses.
 
-- Live services: see the full list in the setup file
+- Live services: Stripe
+- Free: Stripe revenue and Sheets. First calls: `stripe_revenue_summary`, then `google_sheets_read`.
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=finance-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=finance-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=finance-ops

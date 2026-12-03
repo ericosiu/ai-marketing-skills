@@ -61,6 +61,9 @@ Use for:
 - topic scoring
 
 ### YouTube
+
+Via the Gateway you get views, likes and comments only. CTR and retention need YouTube Studio.
+
 Track:
 - impressions
 - CTR
