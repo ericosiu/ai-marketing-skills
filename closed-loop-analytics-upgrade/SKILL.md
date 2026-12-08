@@ -1,6 +1,6 @@
 ---
 name: closed-loop-analytics-upgrade
-description: Modernize legacy analytics implementations to GA4 and current best practices. Audit, migrate, validate.
+description: Pull analytics after a marketing change, compare to baseline, and update the playbook from platform data. Use to check whether a shipped change worked.
 ---
 
 # Closed-Loop Analytics Upgrade

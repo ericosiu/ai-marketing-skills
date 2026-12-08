@@ -9,6 +9,8 @@ on:
     paths:
       - '**/SKILL.md'
       - '**/skills/*.md'
+      - 'plugin.json'
+      - 'skills/**'
       - '.github/scripts/skills_format_check.py'
       - '.github/workflows/skills-format.yml'
   push:

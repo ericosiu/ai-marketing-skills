@@ -2,15 +2,8 @@
 name: lead-dossier
 description: Research and enrich leads with verified contact data, company intel, and relationship mapping. B2B prospecting and enrichment.
 ---
-name: lead-dossier
-description: >
-  Multi-source account research, cascade enrichment, and lead pipeline.
-  Combines website scraping, tech stack detection, CRM enrichment, hiring/news signals
-  into structured dossiers. Includes full lead sourcing pipeline: search → verify → dedupe → upload.
-  Triggers on: "research account", "build dossier", "enrich leads", "lead pipeline",
-  "source leads", "prospect research", "account intel", "cascade enrichment",
-  "lead scoring", "find leads", "verify emails", "upload leads".
----
+
+> Trigger phrases and scope (kept from the removed duplicate header): Multi-source account research, cascade enrichment, and lead pipeline. Combines website scraping, tech stack detection, CRM enrichment, hiring/news signals into structured dossiers. Includes full lead sourcing pipeline: search → verify → dedupe → upload. Triggers on: "research account", "build dossier", "enrich leads", "lead pipeline", "source leads", "prospect research", "account intel", "cascade enrichment", "lead scoring", "find leads", "verify emails", "upload leads".
 
 # Lead Dossier Skill
 

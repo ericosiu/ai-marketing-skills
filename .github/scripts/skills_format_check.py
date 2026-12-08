@@ -53,6 +53,13 @@ def check_file(path, folder):
         hard.append(f"description is {len(str(desc))} chars (max 1024)")
     if "compatibility" in fm and len(str(fm["compatibility"])) > 500:
         hard.append("compatibility over 500 chars")
+    body = text[re.match(r"^---\s*\n.*?\n---[ \t]*(\n|$)", text, re.S).end():]
+    if re.match(r"\s*name:\s*\S+\s*\n\s*description:", body):
+        hard.append("stray second frontmatter block at the top of the body (delete it; keep one block)")
+    if isinstance(fm.get("metadata"), dict):
+        bad = [k for k, v in fm["metadata"].items() if not isinstance(v, str)]
+        if bad:
+            soft.append("metadata values should be strings: " + ", ".join(map(str, bad)))
     extra = sorted(set(fm) - SPEC)
     if extra:
         soft.append("extra top-level fields (move under metadata:): " + ", ".join(extra))
@@ -81,6 +88,19 @@ def main():
             for s in soft:
                 print(f"warn {rel}/SKILL.md: {s}")
             bad += bool(hard or (a.strict and soft)); warn += bool(soft)
+        elif os.path.basename(dp) == "skills" and os.path.exists(os.path.join(root, "plugin.json")) and dp == os.path.join(root, "skills"):
+            # Agent Plugins: skills/<name> may be a symlink; it must stay inside the repo and hold a SKILL.md
+            for d in sorted(os.listdir(dp)):
+                full = os.path.join(dp, d)
+                if os.path.islink(full):
+                    target = os.path.realpath(full)
+                    inside = target.startswith(root + os.sep)
+                    if not (inside and os.path.isfile(os.path.join(target, "SKILL.md"))):
+                        bad += 1; print(f"FAIL skills/{d}: symlink must point inside the repo to a folder holding SKILL.md")
+            for f in fns:
+                if f.endswith(".md") and f.upper() not in NOT_SKILLS:
+                    n += 1; bad += 1
+                    print(f"FAIL {rel}/{f}: loose file; a skill is a folder: {rel}/{f[:-3]}/SKILL.md")
         elif os.path.basename(dp) == "skills":
             for f in fns:
                 if f.endswith(".md") and f.upper() not in NOT_SKILLS:
