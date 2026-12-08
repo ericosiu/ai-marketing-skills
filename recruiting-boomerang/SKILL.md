@@ -1,6 +1,6 @@
 ---
 name: recruiting-boomerang
-description: Yearly read-only scan, plus a quarterly trigger check, for strong people who said not now: past offers, final rounds, and people you courted.
+description: 'Yearly read-only scan, plus a quarterly trigger check, for strong people who said not now: past offers, final rounds, and people you courted.'
 ---
 
 # Recruiting Boomerang

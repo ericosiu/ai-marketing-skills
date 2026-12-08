@@ -1,3 +1,8 @@
+---
+name: clickflow-seo-aeo-pipeline
+description: 'A vendor-neutral SEO and AEO workflow adapter: read-only by default, with intent, SERP, information-gain and canonical-owner gates before any draft. Use when connecting a roadmap or optimization platform to a content workflow.'
+---
+
 # SEO/AEO Workflow Adapter — Portable Mirror
 
 This workflow is vendor-neutral. A roadmap or optimization platform may be selected as an adapter during onboarding.

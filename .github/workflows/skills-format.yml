@@ -1,0 +1,36 @@
+name: Skills format
+
+# Checks every SKILL.md against the open Agent Skills format (https://agentskills.io/specification):
+# a folder per skill, `name` equal to the folder, a `description` of 1-1024 characters.
+# Read-only. Fails the PR on a hard error.
+
+on:
+  pull_request:
+    paths:
+      - '**/SKILL.md'
+      - '**/skills/*.md'
+      - '.github/scripts/skills_format_check.py'
+      - '.github/workflows/skills-format.yml'
+  push:
+    branches: [main]
+    paths:
+      - '**/SKILL.md'
+      - '**/skills/*.md'
+
+permissions:
+  contents: read
+
+jobs:
+  skills-format:
+    name: skills-format
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --quiet pyyaml
+      - run: python3 .github/scripts/skills_format_check.py --root .
