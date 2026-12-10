@@ -42,7 +42,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | Revenue | `stripe_revenue_summary` | free |
 | In place of Ahrefs | `dataforseo_backlinks_summary`, `dataforseo_domain_overview` | paid, uses credits |
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=revenue-intelligence (for agents).
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=revenue-intelligence&workflow=gong-objection-digest (for agents).
 
 `search_tools` returns matching workflows: `gong-objection-digest`, `sales-calls-to-content-briefs`, `revenue-pulse`, `deal-sources`. For a weekly run, use the matching workflow's schedule offer. Do not write your own.
 
@@ -233,6 +233,9 @@ pip install -r requirements.txt
 ```
 
 <!-- gateway-cta:start -->
+- Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/gong-objection-digest?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+- Alternate, sales calls into content briefs (people, opens in a browser): https://gateway.singlebrain.com/workflows/sales-calls-to-content-briefs?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+
 ## Run this skill on live data
 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
@@ -240,7 +243,7 @@ This skill is free and MIT licensed. To run it on your live accounts, connect th
 - Live services: HubSpot CRM, Gong, Stripe
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
-- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=revenue-intelligence
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=revenue-intelligence&workflow=gong-objection-digest
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
 

@@ -25,7 +25,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 BuiltWith stays local. Never activate a campaign.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=lead-dossier&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=lead-dossier (for agents).
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=lead-dossier&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=lead-dossier&workflow=lead-dossier (for agents).
 
 `search_tools` returns matching workflows: `lead-dossier`, `buying-committee-map`.
 
@@ -187,6 +187,8 @@ The enricher:
 - **Cache stale**: Delete files in `data/account-research/` to force refresh
 
 <!-- gateway-cta:start -->
+- Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/lead-dossier?sg_template=lead-dossier&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+
 ## Run this skill on live data
 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
@@ -194,7 +196,7 @@ This skill is free and MIT licensed. To run it on your live accounts, connect th
 - Live services: B2B prospecting, web search, social profile search
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=lead-dossier&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=lead-dossier&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
-- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=lead-dossier
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=lead-dossier&workflow=lead-dossier
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
 

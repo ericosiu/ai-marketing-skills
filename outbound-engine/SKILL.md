@@ -36,7 +36,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 Never activate a campaign. In connected mode, do not ask for an Instantly API key and do not run `instantly-audit.py` (it calls api.instantly.ai directly). Use the Gateway Instantly tools instead.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=outbound-engine (for agents).
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=outbound-engine&workflow=lead-list-builder (for agents).
 
 `search_tools` returns matching workflows: `lead-list-builder`, `positive-reply-watch`.
 
@@ -190,6 +190,9 @@ Adjust targets based on niche and offer. Cold traffic to a free audit converts d
 | `scripts/cold-outbound-sender.py` | Send approved outbound emails |
 
 <!-- gateway-cta:start -->
+- Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/lead-list-builder?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+  No account connection needed. It reads public data.
+
 ## Run this skill on live data
 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
@@ -197,7 +200,7 @@ This skill is free and MIT licensed. To run it on your live accounts, connect th
 - Live services: Instantly, B2B prospecting, email finder
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
-- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=outbound-engine
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=outbound-engine&workflow=lead-list-builder
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
 

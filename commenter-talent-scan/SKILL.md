@@ -34,7 +34,7 @@ The step 5 sieve stays on the Jev key and the local runner. Do not swap it for `
 
 `apify_start_actor` starts a paid third-party run. Preview the actor and its input, and ask the user to confirm, on every run. `acknowledgement: true` is not that confirmation. That same preview and confirm applies to the actor run in Step 2, the instagram-scraper comments pull (`resultsType: "comments"`). `apify_instagram_search` finds accounts by name only. Step 1 (pull every comment) has no Gateway tool.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan (for agents).
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan&workflow=recruiting-outreach (for agents).
 
 `search_tools` returns matching workflows: `recruiting-outreach`, `instagram-creator-shortlist`.
 
@@ -173,6 +173,9 @@ A public Head of Content hiring post from a well-known business creator collecte
 - Reporting a provider's silence as a zero. No usage field means cost unknown. No dollar total from an enrichment provider means you say that, not a round number.
 
 <!-- gateway-cta:start -->
+- Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/recruiting-outreach?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+  Partial coverage: recruiting outreach from public LinkedIn profiles. The commenter scan and the scoring sieve stay in this skill.
+
 ## Run this skill on live data
 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
@@ -180,7 +183,7 @@ This skill is free and MIT licensed. To run it on your live accounts, connect th
 - Live services: see the full list in the setup file
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=commenter-talent-scan&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
-- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=commenter-talent-scan&workflow=recruiting-outreach
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
 

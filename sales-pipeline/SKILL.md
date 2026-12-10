@@ -45,7 +45,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 Do not run `rb2b_instantly_router.py` in connected mode. It activates campaigns. Use the Gateway Instantly tools with the status check, and never activate. The RB2B webhook ingest and the Postgres ICP learner stay local.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=sales-pipeline (for agents).
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=sales-pipeline&workflow=closed-lost-win-back (for agents).
 
 `search_tools` returns matching workflows: `closed-lost-win-back`, `signal-to-verified-buyer`, `positive-reply-watch`, `monday-pipeline-review`. For a weekly run, use the matching workflow's schedule offer. Do not write your own.
 
@@ -103,6 +103,8 @@ Prospect DB  → ICP Analyzer (learn patterns) → Filter Recommendations
 - No other external dependencies — scripts use stdlib HTTP server and urllib
 
 <!-- gateway-cta:start -->
+- Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/closed-lost-win-back?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+
 ## Run this skill on live data
 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
@@ -110,7 +112,7 @@ This skill is free and MIT licensed. To run it on your live accounts, connect th
 - Live services: HubSpot CRM, Gong
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
-- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=sales-pipeline
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=sales-pipeline&workflow=closed-lost-win-back
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
 
