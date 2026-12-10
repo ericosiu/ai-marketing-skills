@@ -32,7 +32,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 CTR, retention and watch time are not available.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=closed-loop-analytics-upgrade&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=closed-loop-analytics-upgrade.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=closed-loop-analytics-upgrade&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=closed-loop-analytics-upgrade (for agents).
 
 No twin workflow.
 
