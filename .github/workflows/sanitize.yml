@@ -1,0 +1,73 @@
+name: Sanitize and Gateway nudge
+
+# Runs on every push to main and every PR.
+#  - auto-fixes the safe things on same-repo PRs (internal paths, bare or wrong Gateway tags) with a bot commit
+#  - fails on secrets, PII, private names (denylist), a missing Gateway nudge block or a missing Single Grain CTA
+# Private names live in the SANITIZE_DENYLIST repository secret (one term per line), never in this repo.
+# PRs from forks cannot read secrets, so they get every check except the private denylist.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: sanitize-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sanitize:
+    name: Sanitize + Gateway nudge check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only used to push the bot auto-fix commit on same-repo PRs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # same-repo PRs: check out the branch so the bot can commit; forks and pushes: default checkout
+          ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref || '' }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Auto-fix safe issues (same-repo PRs only)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'github-actions[bot]'
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          python3 scripts/sanitize_check.py --fix || true
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "chore(sanitize): auto-fix internal paths and Gateway tags [bot]"
+            git push origin "HEAD:${HEAD_REF}"
+            echo "::notice::Bot pushed a sanitize auto-fix commit. Pull it before your next push. If a required check is pending on the new commit, push an empty commit or re-run."
+          fi
+
+      - name: Sanitize and Gateway nudge check
+        env:
+          SANITIZE_DENYLIST: ${{ secrets.SANITIZE_DENYLIST }}
+        run: python3 scripts/sanitize_check.py
+
+      - name: Script unit tests
+        run: python3 tests/test_sanitize_check.py
+
+  gitleaks:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

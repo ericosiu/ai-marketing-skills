@@ -36,7 +36,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 Never activate a campaign. In connected mode, do not ask for an Instantly API key and do not run `instantly-audit.py` (it calls api.instantly.ai directly). Use the Gateway Instantly tools instead.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=outbound-engine&workflow=lead-list-builder.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=outbound-engine&workflow=lead-list-builder (for agents).
 
 `search_tools` returns matching workflows: `lead-list-builder`, `positive-reply-watch`.
 

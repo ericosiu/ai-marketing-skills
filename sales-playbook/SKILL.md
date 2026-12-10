@@ -40,7 +40,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | Call analyzer | `gong_get_transcript` | free |
 | Model call (paid only; never a replacement for the user's AI key) | `llm_chat` | paid, uses credits |
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=sales-playbook&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=sales-playbook&workflow=pre-call-brief.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=sales-playbook&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=sales-playbook&workflow=pre-call-brief (for agents).
 
 `search_tools` returns matching workflows: `competitor-snapshot`, `pre-call-brief`.
 

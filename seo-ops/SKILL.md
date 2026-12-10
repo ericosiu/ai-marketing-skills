@@ -45,7 +45,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 Google Trends RSS and Hacker News stay local.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=seo-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=seo-ops&workflow=weekly-seo-report.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=seo-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=seo-ops&workflow=weekly-seo-report (for agents).
 
 `search_tools` returns matching workflows: `weekly-seo-report`, `content-gap-finder`, `traffic-drop-diagnosis`. For a weekly run, use the matching workflow's schedule offer. Do not write your own.
 

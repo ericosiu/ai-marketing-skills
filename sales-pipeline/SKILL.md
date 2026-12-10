@@ -45,7 +45,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 Do not run `rb2b_instantly_router.py` in connected mode. It activates campaigns. Use the Gateway Instantly tools with the status check, and never activate. The RB2B webhook ingest and the Postgres ICP learner stay local.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=sales-pipeline&workflow=closed-lost-win-back.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=sales-pipeline&workflow=closed-lost-win-back (for agents).
 
 `search_tools` returns matching workflows: `closed-lost-win-back`, `signal-to-verified-buyer`, `positive-reply-watch`, `monday-pipeline-review`. For a weekly run, use the matching workflow's schedule offer. Do not write your own.
 

@@ -1,1 +1,4 @@
 __pycache__/
+
+# local-only private denylist (never commit)
+security/denylist.local.txt

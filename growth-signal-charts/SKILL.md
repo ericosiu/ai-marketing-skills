@@ -19,7 +19,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 This is a weak fit.
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=growth-signal-charts&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=growth-signal-charts.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=growth-signal-charts&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=growth-signal-charts (for agents).
 
 No twin workflow.
 

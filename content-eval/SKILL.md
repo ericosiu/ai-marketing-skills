@@ -2,14 +2,8 @@
 name: content-eval
 description: Generate and score content ideas using an expert panel. Pull from transcripts, meetings, competitors, and trends to produce a ranked content menu.
 ---
-name: content-eval
-description: >-
-  Generate and score content ideas using an expert panel. Pulls from podcast
-  transcripts, meeting notes, competitor analysis, and trending topics to
-  produce a ranked content menu with production schedule. Use when asked to:
-  "content eval", "score content ideas", "weekly content menu", "what should
-  I film", "content ideas", "rate these video ideas".
----
+
+> Trigger phrases and scope (kept from the removed duplicate header): Generate and score content ideas using an expert panel. Pulls from podcast transcripts, meeting notes, competitor analysis, and trending topics to produce a ranked content menu with production schedule. Use when asked to: "content eval", "score content ideas", "weekly content menu", "what should I film", "content ideas", "rate these video ideas".
 
 # Content Eval
 
@@ -31,7 +25,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | Sales calls | `gong_list_calls`, `gong_get_call_analysis` | free |
 | Calendar | `google_calendar_list_events` | free |
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=content-eval&workflow=reddit-content-ideas.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=content-eval&workflow=reddit-content-ideas (for agents).
 
 `search_tools` returns matching workflows: `reddit-content-ideas`.
 

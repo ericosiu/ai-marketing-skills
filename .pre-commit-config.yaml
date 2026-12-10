@@ -1,0 +1,10 @@
+# Optional: use with the pre-commit framework (https://pre-commit.com). `pre-commit install`
+repos:
+  - repo: local
+    hooks:
+      - id: sanitize-check
+        name: sanitize + Gateway nudge check
+        entry: python3 scripts/sanitize_check.py --staged --fix
+        language: system
+        pass_filenames: false
+        always_run: true
