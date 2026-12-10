@@ -29,11 +29,12 @@ Keep all operational rosters, photos, contact details, messages, receipts and ou
 In a full repository checkout, run `python3 security/sanitizer.py --scan --dir event-research-follow-up --recursive` from the repository root before committing. For a standalone copy, inspect every file for real names, contacts, credentials, private links, local paths and event-specific facts; use an available secret/PII scanner as an additional check. Review reference links and approval gates as well: a pattern scan cannot establish factual correctness or live-delivery safety. No live outreach or paid evaluation is needed to validate the package.
 
 <!-- gateway-cta:start -->
-## Run this skill on live data
+## Optional: connect Single Brain for event company research
 
-This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
+This skill is free and MIT licensed. Gateway reads are HubSpot, Slack, Exa, and Perplexity. No email history.
 
-- Live services: see the full list in the setup file
+- Live services: HubSpot CRM, Slack, Perplexity Sonar, web search
+- Free: HubSpot and Slack. Paid, uses credits: Exa and Perplexity. First calls: `hubspot_search_contacts`, `slack_search_messages`.
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=event-research-follow-up&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=event-research-follow-up&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=event-research-follow-up

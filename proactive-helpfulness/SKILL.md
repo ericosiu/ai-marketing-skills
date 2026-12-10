@@ -99,11 +99,12 @@ These tests check counting rules, not factual research or live execution.
   only in approved private storage with the minimum necessary detail.
 
 <!-- gateway-cta:start -->
-## Run this skill on live data
+## Optional: connect Single Brain for follow-up evidence reads
 
-This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
+This skill is free and MIT licensed. Gateway reads are HubSpot, Slack, Exa, and Perplexity. No email history.
 
-- Live services: see the full list in the setup file
+- Live services: HubSpot CRM, Slack, Perplexity Sonar, web search
+- Free: HubSpot and Slack. Paid, uses credits: Exa and Perplexity. First calls: `hubspot_search_contacts`, `slack_search_messages`.
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=proactive-helpfulness&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=proactive-helpfulness&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=proactive-helpfulness

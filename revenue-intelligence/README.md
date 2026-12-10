@@ -316,11 +316,12 @@ revenue-intelligence/
 
 
 <!-- gateway-cta:start -->
-## Run this skill on live data
+## Optional: connect Single Brain for Gong calls and Stripe revenue
 
-This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
+This skill is free and MIT licensed. Connected mode reads Gong, HubSpot, and Stripe.
 
 - Live services: HubSpot CRM, Gong, Stripe
+- Free: Gong, HubSpot, and Stripe. First call: `gong_list_calls`.
 - Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=revenue-intelligence
