@@ -1,0 +1,21 @@
+catalog: /tmp/gateway-tools.ts
+tools.ts records: 280
+skills: 14
+distinct tool ids: 62
+
+seo-ops (10): list_gsc_sites=free, run_gsc_query=free, list_ga4_properties=free, run_ga4_report=free, dataforseo_keyword_ideas=paid, uses credits, dataforseo_keyword_difficulty=paid, uses credits, dataforseo_domain_competitors=paid, uses credits, dataforseo_ranked_keywords=paid, uses credits, x_search_posts=paid, uses credits, apify_reddit_search=paid, uses credits
+outbound-engine (9): instantly_list_accounts=free, instantly_get_warmup_analytics=free, instantly_list_campaigns=free, instantly_get_campaign_analytics=free, find_people=paid, uses credits, hunter_email_finder=paid, uses credits, hunter_email_verifier=paid, uses credits, instantly_create_campaign=free, instantly_add_leads=free
+lead-dossier (13): exa_search=paid, uses credits, firecrawl_scrape=paid, uses credits, apollo_organization_enrich=paid, uses credits, hubspot_search_companies=free, hubspot_search_contacts=free, hubspot_search_deals=free, apollo_people_enrich=paid, uses credits, hunter_email_finder=paid, uses credits, hunter_email_verifier=paid, uses credits, find_people=paid, uses credits, instantly_list_campaigns=free, instantly_get_campaign=free, instantly_add_leads=free
+sales-pipeline (10): hubspot_search_deals=free, hubspot_list_recent_deals=free, hubspot_query=free, exa_search=paid, uses credits, perplexity_chat=paid, uses credits, apollo_news_search=paid, uses credits, instantly_search_campaigns_by_lead_email=free, instantly_list_campaigns=free, instantly_get_campaign=free, instantly_add_leads=free
+commenter-talent-scan (9): jev_evaluate=paid, uses credits, jev_noul=paid, uses credits, jev_choice=paid, uses credits, jev_score=paid, uses credits, apify_start_actor=paid, uses credits, apify_complete_actor=paid, uses credits, apify_instagram_search=paid, uses credits, apify_get_run_status=free, apify_get_dataset_items=free
+revenue-intelligence (9): gong_list_calls=free, gong_get_transcript=free, gong_get_call_analysis=free, run_ga4_report=free, hubspot_search_deals=free, hubspot_list_deals=free, stripe_revenue_summary=free, dataforseo_backlinks_summary=paid, uses credits, dataforseo_domain_overview=paid, uses credits
+sales-playbook (5): dataforseo_domain_overview=paid, uses credits, dataforseo_domain_competitors=paid, uses credits, dataforseo_ranked_keywords=paid, uses credits, gong_get_transcript=free, llm_chat=paid, uses credits
+yt-competitive-analysis (4): youtube_get_channel=free, youtube_get_channel_videos=free, youtube_get_video_details=free, youtube_search_videos=free
+content-eval (9): youtube_get_channel=free, youtube_get_channel_videos=free, youtube_get_video_details=free, youtube_search_videos=free, apify_reddit_search=paid, uses credits, dataforseo_keyword_volume=paid, uses credits, gong_list_calls=free, gong_get_call_analysis=free, google_calendar_list_events=free
+monday-reel-ideas (5): scrapecreators_search_endpoints=free, scrapecreators_call=paid, uses credits, x_recent_posts=paid, uses credits, x_search_posts=paid, uses credits, jev_score=paid, uses credits
+conversion-ops (3): firecrawl_scrape=paid, uses credits, run_ga4_report=free, mixpanel_query=free
+growth-engine (4): mixpanel_event_counts=free, mixpanel_query=free, run_ga4_report=free, google_sheets_read=free
+closed-loop-analytics-upgrade (8): run_gsc_query=free, run_ga4_report=free, hubspot_search_deals=free, gong_list_calls=free, instantly_get_campaign_analytics=free, x_search_posts=paid, uses credits, youtube_my_videos=free, youtube_get_video_details=free
+growth-signal-charts (4): mixpanel_query=free, run_ga4_report=free, x_search_posts=paid, uses credits, google_sheets_read=free
+
+ok: 62 tool ids match tools.ts id and price.mode

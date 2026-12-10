@@ -13,6 +13,16 @@ No manual spreadsheet work. No guessing. Data-driven competitive intel in minute
 5. Extracts title patterns from winners
 6. Exports to console, JSON, or Google Sheets
 
+## Connected path
+
+With Single Brain connected, the member signs in with Google once. No key. These tools are free. The Gateway caps each org at 1,000 YouTube units a day. A 10-channel run is about 40 units: 1 channel lookup + 2 upload pages + 1 detail per channel.
+
+Resolve each @handle with `youtube_get_channel` (1 unit). Never use `youtube_search_videos` for handle resolution (100 units). Then `youtube_get_channel_videos` with limit 50 (2 units), flag videos above 2 times the channel average the way `analyze.py` does, and call `youtube_get_video_details` for the top few (1 unit).
+
+Via the Gateway you get views, likes and comments only. CTR and retention need YouTube Studio.
+
+The Quick Start below is the key path (`$YOUTUBE_API_KEY` and `analyze.py`). Use it when Single Brain is not connected.
+
 ## Quick Start
 
 ```bash
@@ -35,6 +45,8 @@ python3 analyze.py "$YOUTUBE_API_KEY" --channels "@mkbhd" --days 60
 ```
 
 ## Setup
+
+The Connected path needs one Google sign-in and no API key. For the key path:
 
 1. Get a [YouTube Data API v3 key](https://console.cloud.google.com/apis/api/youtube.googleapis.com)
 2. Set it as an environment variable: `export YOUTUBE_API_KEY="your-key"`
@@ -111,7 +123,7 @@ Run weekly to surface new outliers automatically:
 ## Requirements
 
 - Python 3.8+
-- YouTube Data API v3 key
+- YouTube Data API v3 key for the key path, when Single Brain is not connected
 - No external Python dependencies (uses only stdlib)
 
 ## License
