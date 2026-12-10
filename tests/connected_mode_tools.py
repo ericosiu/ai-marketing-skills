@@ -2,12 +2,10 @@
 """Check Connected mode tool ids and free/paid marks against Gateway tools.ts.
 
 Reads each SKILL.md "## Connected mode" table and compares every tool id and
-its mark to price.mode in
-SingleGrain-Team/singlebrain-gateway src/mcp/catalog/tools.ts on master.
+its mark to price.mode in the Gateway's tool catalog file (not public).
 `free` must be marked "free". `flat` and `vendor_markup` must be marked
 "paid, uses credits". Exits non-zero when an id is missing or a mark disagrees.
-Pass a local tools.ts path as the first argument when this environment cannot
-read that private file.
+Pass a local catalog file path as the first argument, or set GATEWAY_TOOLS_TS.
 """
 
 import os
@@ -32,7 +30,8 @@ ROOT_GLOBS = [
     "closed-loop-analytics-upgrade",
     "growth-signal-charts",
 ]
-API_PATH = "/repos/SingleGrain-Team/singlebrain-gateway/contents/src/mcp/catalog/tools.ts?ref=master"
+# Optional: GitHub contents API path to the catalog file, set by maintainers who can read it.
+API_PATH = os.environ.get("GATEWAY_TOOLS_API_PATH", "")
 SECTION_RE = re.compile(r"^## Connected mode\n(.*?)(?=^## |\Z)", re.M | re.S)
 TOOL_RE = re.compile(r"`([a-z][a-z0-9_]*)`")
 RECORD_RE = re.compile(r"^  ([a-z][a-z0-9_]*): \{", re.M)
@@ -98,6 +97,11 @@ def fetch_tools_ts():
     if override:
         path = Path(override)
         return path.read_text(encoding="utf-8"), str(path)
+    if not API_PATH:
+        raise SystemExit(
+            "No Gateway catalog given. Pass a local catalog file path as the first "
+            "argument, or set GATEWAY_TOOLS_TS or GATEWAY_TOOLS_API_PATH."
+        )
     proc = subprocess.run(
         ["gh", "api", API_PATH, "-H", "Accept: application/vnd.github.raw"],
         capture_output=True,
@@ -108,8 +112,8 @@ def fetch_tools_ts():
     detail = (proc.stderr or proc.stdout or "no response").strip().splitlines()
     tail = detail[-1] if detail else "no response"
     raise SystemExit(
-        "Could not read Gateway src/mcp/catalog/tools.ts on master "
-        f"({tail}). Pass a local tools.ts path as the first argument."
+        "Could not read the Gateway catalog file "
+        f"({tail}). Pass a local catalog file path as the first argument."
     )
 
 

@@ -42,7 +42,7 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | Revenue | `stripe_revenue_summary` | free |
 | In place of Ahrefs | `dataforseo_backlinks_summary`, `dataforseo_domain_overview` | paid, uses credits |
 
-If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=revenue-intelligence.
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=revenue-intelligence (for agents).
 
 `search_tools` returns matching workflows: `gong-objection-digest`, `sales-calls-to-content-briefs`, `revenue-pulse`, `deal-sources`. For a weekly run, use the matching workflow's schedule offer. Do not write your own.
 
