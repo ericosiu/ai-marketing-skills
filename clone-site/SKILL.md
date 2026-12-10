@@ -2,9 +2,8 @@
 name: clone-site
 description: Clone any website into a pixel-perfect Next.js replica. Reverse-engineer design, extract assets, rebuild section by section.
 ---
-name: clone-site
-description: Clone any website into a pixel-perfect Next.js replica. Point it at a URL and it reverse-engineers the design, extracts assets, and rebuilds it section by section using parallel builder agents. Use when asked to clone, copy, replicate, rebuild, or reverse-engineer any website or landing page. Also use for "make it look like this site" or "build a page based on this URL".
----
+
+> Trigger phrases and scope (kept from the removed duplicate header): Clone any website into a pixel-perfect Next.js replica. Point it at a URL and it reverse-engineers the design, extracts assets, and rebuilds it section by section using parallel builder agents. Use when asked to clone, copy, replicate, rebuild, or reverse-engineer any website or landing page. Also use for "make it look like this site" or "build a page based on this URL".
 
 # Clone Site
 

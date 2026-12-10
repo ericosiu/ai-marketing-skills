@@ -2,14 +2,8 @@
 name: content-eval
 description: Generate and score content ideas using an expert panel. Pull from transcripts, meetings, competitors, and trends to produce a ranked content menu.
 ---
-name: content-eval
-description: >-
-  Generate and score content ideas using an expert panel. Pulls from podcast
-  transcripts, meeting notes, competitor analysis, and trending topics to
-  produce a ranked content menu with production schedule. Use when asked to:
-  "content eval", "score content ideas", "weekly content menu", "what should
-  I film", "content ideas", "rate these video ideas".
----
+
+> Trigger phrases and scope (kept from the removed duplicate header): Generate and score content ideas using an expert panel. Pulls from podcast transcripts, meeting notes, competitor analysis, and trending topics to produce a ranked content menu with production schedule. Use when asked to: "content eval", "score content ideas", "weekly content menu", "what should I film", "content ideas", "rate these video ideas".
 
 # Content Eval
 

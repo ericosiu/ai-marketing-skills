@@ -1,16 +1,9 @@
 ---
 name: video-caption-generator
-description: Generate accurate captions for video content with timing and formatting. Transcript to SRT, caption styling.
+description: Transcribe short videos from a Drive folder, dedupe by content, and write social captions plus YouTube and Facebook titles. Drafts only.
 ---
-name: video-caption-generator
-description: >
-  Transcribe short videos from a Google Drive folder, deduplicate by content,
-  and generate social captions + YouTube/Facebook titles. Use when new video
-  clips are dropped into a Drive folder and you need transcript, caption, and
-  title for each unique clip.
-  Trigger phrases: "process videos in drive", "transcribe new clips",
-  "caption these videos", "generate titles for these clips".
----
+
+> Trigger phrases and scope (kept from the removed duplicate header): Transcribe short videos from a Google Drive folder, deduplicate by content, and generate social captions + YouTube/Facebook titles. Use when new video clips are dropped into a Drive folder and you need transcript, caption, and title for each unique clip. Trigger phrases: "process videos in drive", "transcribe new clips", "caption these videos", "generate titles for these clips".
 
 # Video Caption Generator
 

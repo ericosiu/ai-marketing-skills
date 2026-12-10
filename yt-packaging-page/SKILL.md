@@ -1,6 +1,6 @@
 ---
 name: yt-packaging-page
-description: Package long-form videos and Shorts or Reels: evidence-backed titles, thumbnails, hooks, captions, chop plan, ranked ideas, as one page. Drafts only.
+description: 'Package long-form videos and Shorts or Reels: evidence-backed titles, thumbnails, hooks, captions, chop plan, ranked ideas, as one page. Drafts only.'
 ---
 # YouTube packaging page
 

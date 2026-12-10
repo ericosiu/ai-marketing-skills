@@ -1,6 +1,6 @@
 ---
 name: conversion-ops
-description: AI-powered CRO: landing page audits, conversion scoring, survey segmentation, and lead magnet generation from survey data.
+description: 'AI-powered CRO: landing page audits, conversion scoring, survey segmentation, and lead magnet generation from survey data.'
 ---
 
 # AI Conversion Ops

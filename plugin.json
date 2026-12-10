@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-marketing-skills",
+  "version": "1.0.0",
+  "description": "Open-source AI marketing skills: AEO/SEO, outbound, lead research, sales pipeline, conversion ops, content and video ops. Free to run; connect the Single Brain Gateway for live data and done-for-you.",
+  "author": { "name": "Eric Siu", "url": "https://www.singlegrain.com" },
+  "homepage": "https://www.singlegrain.com",
+  "repository": "https://github.com/ericosiu/ai-marketing-skills",
+  "license": "MIT",
+  "keywords": ["marketing", "seo", "aeo", "sales", "outbound", "content", "agent-skills"]
+}
