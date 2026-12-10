@@ -14,6 +14,23 @@ Outlier detection and packaging pattern extraction for YouTube channels.
 - User wants packaging/title inspiration from specific creators
 - User wants to track competitor YouTube performance
 
+## Connected mode
+
+If the Single Brain MCP is connected (a `search_tools` tool exists), use the tools below instead of asking for keys. Key-based and local Python steps below stay the fallback. Do not override a key the user already has. On a first run, ask before any paid step.
+
+| Step | Gateway tool | Mark |
+| --- | --- | --- |
+| Resolve an @handle (1 unit, cheaper than search) | `youtube_get_channel` | free |
+| Uploads (2 units) | `youtube_get_channel_videos` | free |
+| Outlier detail (1 unit) | `youtube_get_video_details` | free |
+| Topic search (100 units, use sparingly) | `youtube_search_videos` | free |
+
+Do not run the handle step in `analyze.py`. `resolve_channel` uses search.list (100 units). Resolve handles with `youtube_get_channel` (1 unit) instead.
+
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=yt-competitive-analysis&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=yt-competitive-analysis (for agents).
+
+No twin workflow.
+
 ## Prerequisites
 
 - YouTube Data API v3 key set as `$YOUTUBE_API_KEY`

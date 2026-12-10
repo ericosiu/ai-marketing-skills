@@ -19,6 +19,23 @@ For marketing skills, that means pulling analytics after the change window. Manu
 4. **Judgment**: success rate, speed, cost, quality, human correction rate, and actual performance delta.
 5. **Self-improvement**: promote only if it beats baseline. Otherwise keep testing, rollback, or mark unproven.
 
+## Connected mode
+
+If the Single Brain MCP is connected (a `search_tools` tool exists), use the tools below instead of asking for keys. Key-based and local Python steps below stay the fallback. Do not override a key the user already has. On a first run, ask before any paid step.
+
+| Step | Gateway tool | Mark |
+| --- | --- | --- |
+| SEO readback | `run_gsc_query`, `run_ga4_report` | free |
+| Revenue readback | `hubspot_search_deals`, `gong_list_calls`, `instantly_get_campaign_analytics` | free |
+| X | `x_search_posts` | paid, uses credits |
+| YouTube views, likes and comments only (`youtube_my_videos` 3 units, `youtube_get_video_details` 1 unit) | `youtube_my_videos`, `youtube_get_video_details` | free |
+
+CTR, retention and watch time are not available.
+
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=closed-loop-analytics-upgrade&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=closed-loop-analytics-upgrade (for agents).
+
+No twin workflow.
+
 ## Analytics by surface
 
 ### X/Twitter
