@@ -1,0 +1,22 @@
+{
+  "_comment": "Copy to $TRIAL_CONCIERGE_HOME/config.json and edit. No secrets belong here.",
+  "product_name": "Acme",
+  "app_base_url": "https://app.example.com",
+  "reply_to": "support@example.com",
+  "signoff": "The Acme team",
+  "team_domains": ["example.com"],
+  "window_days": 10,
+  "daily_cap": 25,
+  "paths": {"setup": "/setup", "activity": "/activity", "connect": "/integrations"},
+  "first_question": "What are people searching for in my industry this month?",
+  "connect_asks": {
+    "google": ["Google", "Which pages lost search traffic this month?"],
+    "hubspot": ["HubSpot", "Which deals are closing this month?"],
+    "slack": ["Slack", "What did the team discuss in #marketing this week?"]
+  },
+  "default_connect": "google",
+  "templates": {
+    "seo-audit": {"name": "SEO Audit"},
+    "lead-research": {"name": "Lead Research"}
+  }
+}
