@@ -1,6 +1,6 @@
 ---
 name: page-gap-rebuild
-description: Competitive content upgrade method: pull top results and AI answers, build coverage matrix, identify gaps, rebuild draft, score old vs new.
+description: "Competitive content upgrade method: pull top results and AI answers, build coverage matrix, identify gaps, rebuild draft, score old vs new."
 ---
 
 # Page Gap Rebuild ("Skyscraper at Scale")
