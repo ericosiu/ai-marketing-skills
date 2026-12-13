@@ -58,6 +58,7 @@ The core AI search and pipeline generation skills:
 | [conversion-ops](conversion-ops/) | AI-powered CRO: landing page audits, conversion scoring, survey segmentation, and lead magnet generation from survey data. | [Connect](https://gateway.singlebrain.com/?sg_template=conversion-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 | [revenue-intelligence](revenue-intelligence/) | Prove content ROI and turn sales calls into strategy. Gong insight pipeline, revenue attribution, client report generator. | [Connect](https://gateway.singlebrain.com/?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 | [growth-engine](growth-engine/) | Autonomous marketing experiments that run, measure, and optimize themselves. Experiment engine, pacing alerts, weekly scorecard. | [Connect](https://gateway.singlebrain.com/?sg_template=growth-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [ai-visibility-and-ad-gap-snapshot](ai-visibility-and-ad-gap-snapshot/) | See whether ChatGPT and Perplexity put you on buyer shortlists, find the 3 competitors they name instead, and compare live Meta, Google and LinkedIn ad volume. One gap score, a 1-page snapshot and a note draft. | [Connect](https://gateway.singlebrain.com/?sg_template=ai-visibility-and-ad-gap-snapshot&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 
 ## Skills that support the job
 
