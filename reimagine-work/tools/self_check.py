@@ -18,7 +18,7 @@ PATTERNS = {
     "email": r"[\w.+-]+@[\w-]+\.[a-z]{2,}",
     "phone": r"(?<!\d)(\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)",
     "money": r"[\$\u20ac\u00a3]\s?\d",
-    "abs_path": r"(?<![\w.])(/home/|/workspace/|/Users/|/root/|[A-Z]:\\\\Users)",
+    "abs_path": r"(?<![\w.])(/home/|/workspace/|/Users/|/root/|[A-Z]:\\\\Users)",  # sanitize-ignore (detector pattern, not a real path)
     "url": r"https?://(?!opensource\.org/licenses)",
     "chat_channel": r"(?<![\w&/'\"#])#[a-z][a-z0-9_]*-[a-z0-9_-]+",
     "uuid": r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",

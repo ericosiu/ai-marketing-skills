@@ -23,7 +23,7 @@ Every week (typically Monday morning):
 
 ### 1. Connect Your Tools
 
-Use the [Single Brain Gateway](https://gateway.singlebrain.com/mcp?utm_source=github&utm_medium=automation&utm_campaign=pipeline-digest) to connect:
+Use the [Single Brain Gateway](https://gateway.singlebrain.com/?utm_source=github&utm_medium=automation&utm_campaign=pipeline-digest) to connect:
 - Your CRM
 - Website visitor tools
 - Sales call recording tools
@@ -184,7 +184,7 @@ Weekly report with:
 
 ## Connect to Live Data
 
-Use the [Single Brain Gateway](https://gateway.singlebrain.com/mcp?utm_source=github&utm_medium=automation&utm_campaign=pipeline-digest) to connect your CRM, sales tools, and analytics.
+Use the [Single Brain Gateway](https://gateway.singlebrain.com/?utm_source=github&utm_medium=automation&utm_campaign=pipeline-digest) to connect your CRM, sales tools, and analytics.
 
 ---
 

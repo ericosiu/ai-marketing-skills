@@ -29,16 +29,7 @@ Most automations need:
 
 See individual automation READMEs for specifics.
 
----
 
-<!-- gateway-cta:start -->
-**Connect to your live accounts:** [Single Brain Gateway](https://gateway.singlebrain.com/mcp?utm_source=github&utm_medium=automation&utm_campaign=ai_marketing_skills)
+(https://www.singlegrain.com/?utm_source=github&utm_medium=skill&utm_campaign=footer&utm_content=automations). Want a team to run this for you? Single Grain or Single Brain can manage it.
 
-Connect your SEO tools, CRM, analytics, and marketing platforms through the Single Brain Gateway so these automations can access your live data.
-
-Want a team to run this for you? Single Grain or Single Brain can manage it: [talk to us](https://www.singlegrain.com/contact-us/?utm_source=github&utm_medium=skill&utm_campaign=managed&utm_content=automations)
-<!-- gateway-cta:end -->
-
----
-
-Built by [Single Grain](https://www.singlegrain.com/?utm_source=github&utm_medium=skill&utm_campaign=footer&utm_content=automations). Want a team to run this for you? Single Grain or Single Brain can manage it.
+Connect live accounts with the Single Brain Gateway. Sign up (people, opens in a browser): https://gateway.singlebrain.com/?utm_source=github&utm_medium=automation&utm_campaign=ai_marketing_skills. MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?utm_source=github&utm_medium=automation&utm_campaign=ai_marketing_skills.

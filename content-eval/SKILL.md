@@ -2,14 +2,8 @@
 name: content-eval
 description: Generate and score content ideas using an expert panel. Pull from transcripts, meetings, competitors, and trends to produce a ranked content menu.
 ---
-name: content-eval
-description: >-
-  Generate and score content ideas using an expert panel. Pulls from podcast
-  transcripts, meeting notes, competitor analysis, and trending topics to
-  produce a ranked content menu with production schedule. Use when asked to:
-  "content eval", "score content ideas", "weekly content menu", "what should
-  I film", "content ideas", "rate these video ideas".
----
+
+> Trigger phrases and scope (kept from the removed duplicate header): Generate and score content ideas using an expert panel. Pulls from podcast transcripts, meeting notes, competitor analysis, and trending topics to produce a ranked content menu with production schedule. Use when asked to: "content eval", "score content ideas", "weekly content menu", "what should I film", "content ideas", "rate these video ideas".
 
 # Content Eval
 
@@ -18,6 +12,22 @@ ideas across your messaging pillars, scores them via a 7-expert panel, and
 outputs a ranked list with production schedule.
 
 ---
+
+## Connected mode
+
+If the Single Brain MCP is connected (a `search_tools` tool exists), use the tools below instead of asking for keys. Key-based and local Python steps below stay the fallback. Do not override a key the user already has. On a first run, ask before any paid step.
+
+| Step | Gateway tool | Mark |
+| --- | --- | --- |
+| Competitive scan: resolve an @handle (1 unit, cheaper than search), uploads (2 units), outlier detail (1 unit), topic search (100 units, use sparingly) | `youtube_get_channel`, `youtube_get_channel_videos`, `youtube_get_video_details`, `youtube_search_videos` | free |
+| Reddit topics | `apify_reddit_search` | paid, uses credits |
+| Demand | `dataforseo_keyword_volume` | paid, uses credits |
+| Sales calls | `gong_list_calls`, `gong_get_call_analysis` | free |
+| Calendar | `google_calendar_list_events` | free |
+
+If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=content-eval&workflow=reddit-content-ideas (for agents).
+
+`search_tools` returns matching workflows: `reddit-content-ideas`.
 
 ## Step 1: Gather Raw Material
 
@@ -205,19 +215,19 @@ Optionally post a summary to your team channel with:
 | `references/voice-rules.md` | Content voice/style rules | Step 3 (idea generation) |
 
 <!-- gateway-cta:start -->
+- Workflow (people, opens in a browser): https://gateway.singlebrain.com/workflows/reddit-content-ideas?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills&utm_content=skill
+
 ## Run this skill on live data
 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
 
 - Live services: see the full list in the setup file
-- Connect: https://gateway.singlebrain.com/mcp?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
-- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=content-eval
+- Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=content-eval&workflow=reddit-content-ideas
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
 
 Want a team to run this for you? Single Grain or Single Brain can manage it: [talk to us](https://www.singlegrain.com/contact-us/?utm_source=github&utm_medium=skill&utm_campaign=managed&utm_content=content-eval)
 <!-- gateway-cta:end -->
 
----
-
-Built by [Single Grain](https://www.singlegrain.com/?utm_source=github&utm_medium=skill&utm_campaign=footer&utm_content=content-eval). Want a team to run this for you? Single Grain or Single Brain can manage it.

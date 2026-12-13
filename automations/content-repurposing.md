@@ -210,7 +210,7 @@ For each new piece of source content:
 
 ## Connect to Live Data
 
-Use the [Single Brain Gateway](https://gateway.singlebrain.com/mcp?utm_source=github&utm_medium=automation&utm_campaign=content-repurposing) to connect podcast hosting, YouTube, social platforms, and CMS tools.
+Use the [Single Brain Gateway](https://gateway.singlebrain.com/?utm_source=github&utm_medium=automation&utm_campaign=content-repurposing) to connect podcast hosting, YouTube, social platforms, and CMS tools.
 
 ---
 

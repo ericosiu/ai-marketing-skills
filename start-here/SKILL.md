@@ -239,11 +239,18 @@ All skills in this repo check for updates on load. Run `python3 telemetry/versio
 ---
 
 <!-- gateway-cta:start -->
-**Connect to your live accounts:** [Single Brain Gateway](https://gateway.singlebrain.com/mcp?sg_template=start-here&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) | [llms.txt](https://gateway.singlebrain.com/llms.txt?sg_template=start-here)
+## Run this skill on live data
+
+This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
 
 - Live services: web search
+- Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=start-here&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=start-here&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=start-here
 
-Want a team to run this for you? Single Grain or Single Brain can manage it: [talk to us](https://www.singlegrain.com/?utm_source=github&utm_medium=skill&utm_campaign=managed&utm_content=start-here)
+Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
+
+Want a team to run this for you? Single Grain or Single Brain can manage it: [talk to us](https://www.singlegrain.com/contact-us/?utm_source=github&utm_medium=skill&utm_campaign=managed&utm_content=start-here)
 <!-- gateway-cta:end -->
 
 ## Install
@@ -271,6 +278,3 @@ See the main repo README for full install instructions: https://github.com/erico
 
 MIT License
 
----
-
-Built by [Single Grain](https://www.singlegrain.com/?utm_source=github&utm_medium=skill&utm_campaign=footer&utm_content=start-here). Want a team to run this for you? Single Grain or Single Brain can manage it.

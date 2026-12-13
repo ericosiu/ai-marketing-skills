@@ -1,3 +1,8 @@
+---
+name: ai-native-content-os
+description: 'Operate content as an evidence-backed system: load approved context, inventory existing content, classify each opportunity, require information gain and claim support, and stop at human review. Use when setting up or running a content operating system for a site.'
+---
+
 # AI-Native Content OS — Portable Mirror
 
 ## Purpose

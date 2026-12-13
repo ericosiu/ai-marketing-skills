@@ -1,3 +1,8 @@
+---
+name: rolling-cohort-optimization-loops
+description: Run rolling cohort optimization loops with a defined metric, evidence floor, priority formula, learning gate and stop reasons. Use when setting up repeated measure-diagnose-propose-decide cycles on content or pages.
+---
+
 # Rolling Cohort Optimization Loops — Portable Mirror
 
 Define before activation: timezone/cadence, rolling eligibility boundary, authoritative metric, target, evidence floor, target-met skip, priority formula, concurrency budget, checkpoints, learning gate, external-write gates, and stop reasons.

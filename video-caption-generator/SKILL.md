@@ -1,16 +1,9 @@
 ---
 name: video-caption-generator
-description: Generate accurate captions for video content with timing and formatting. Transcript to SRT, caption styling.
+description: Transcribe short videos from a Drive folder, dedupe by content, and write social captions plus YouTube and Facebook titles. Drafts only.
 ---
-name: video-caption-generator
-description: >
-  Transcribe short videos from a Google Drive folder, deduplicate by content,
-  and generate social captions + YouTube/Facebook titles. Use when new video
-  clips are dropped into a Drive folder and you need transcript, caption, and
-  title for each unique clip.
-  Trigger phrases: "process videos in drive", "transcribe new clips",
-  "caption these videos", "generate titles for these clips".
----
+
+> Trigger phrases and scope (kept from the removed duplicate header): Transcribe short videos from a Google Drive folder, deduplicate by content, and generate social captions + YouTube/Facebook titles. Use when new video clips are dropped into a Drive folder and you need transcript, caption, and title for each unique clip. Trigger phrases: "process videos in drive", "transcribe new clips", "caption these videos", "generate titles for these clips".
 
 # Video Caption Generator
 
@@ -79,7 +72,8 @@ Pass `--folder-id <ID>` for different folders. Each folder uses the same shared 
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
 
 - Live services: see the full list in the setup file
-- Connect: https://gateway.singlebrain.com/mcp?sg_template=video-caption-generator&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=video-caption-generator&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=video-caption-generator&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=video-caption-generator
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.
@@ -87,6 +81,3 @@ Agents: sign in with OAuth or the device flow. Do not ask the user to paste a ke
 Want a team to run this for you? Single Grain or Single Brain can manage it: [talk to us](https://www.singlegrain.com/contact-us/?utm_source=github&utm_medium=skill&utm_campaign=managed&utm_content=video-caption-generator)
 <!-- gateway-cta:end -->
 
----
-
-Built by [Single Grain](https://www.singlegrain.com/?utm_source=github&utm_medium=skill&utm_campaign=footer&utm_content=video-caption-generator). Want a team to run this for you? Single Grain or Single Brain can manage it.

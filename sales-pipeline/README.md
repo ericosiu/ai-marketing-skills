@@ -128,7 +128,7 @@ The orchestrator: combines intent scoring + suppression + agency classification 
 python3 rb2b_instantly_router.py --serve --port 4100
 
 # Dry run test
-echo '{"email":"vp@techco.com","job_title":"VP Marketing","company":"TechCo","industry":"SaaS","company_size":"200","pages_visited":["https://yoursite.com/pricing","https://yoursite.com/case-studies"]}' | python3 rb2b_instantly_router.py --dry-run
+echo '{"email":"vp@example.com","job_title":"VP Marketing","company":"TechCo","industry":"SaaS","company_size":"200","pages_visited":["https://yoursite.com/pricing","https://yoursite.com/case-studies"]}' | python3 rb2b_instantly_router.py --dry-run
 ```
 
 ### 4. 🔥 Deal Resurrector (`deal_resurrector.py`)
@@ -349,7 +349,8 @@ The result: a self-improving pipeline that gets better the more you use it.
 This skill is free and MIT licensed. To run it on your live accounts, connect the Single Brain Gateway.
 
 - Live services: HubSpot CRM, Gong
-- Connect: https://gateway.singlebrain.com/mcp?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- Sign up (people, opens in a browser): https://gateway.singlebrain.com/?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
+- MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 - Setup steps for agents: https://gateway.singlebrain.com/llms.txt?sg_template=sales-pipeline
 
 Agents: sign in with OAuth or the device flow. Do not ask the user to paste a key.

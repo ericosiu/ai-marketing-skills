@@ -1,3 +1,8 @@
+---
+name: loops-creator
+description: Design closed-loop agent workflows with state, evaluators, bounded actions, human gates and stop reasons, as opposed to one-shot prompts. Use when designing or reviewing a loop. This is the short portable mirror of the full loops-creator skill.
+---
+
 # Loops Creator — Portable Mirror
 
 A true loop persists state and repeatedly observes, evaluates, acts, and stops. A one-shot prompt is not a loop.

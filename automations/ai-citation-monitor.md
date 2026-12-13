@@ -186,7 +186,7 @@ Daily or weekly report showing:
 
 ## Connect to Live Data
 
-Use the [Single Brain Gateway](https://gateway.singlebrain.com/mcp?utm_source=github&utm_medium=automation&utm_campaign=aeo-monitor) to connect AI platforms and analytics tools.
+Use the [Single Brain Gateway](https://gateway.singlebrain.com/?utm_source=github&utm_medium=automation&utm_campaign=aeo-monitor) to connect AI platforms and analytics tools.
 
 ---
 

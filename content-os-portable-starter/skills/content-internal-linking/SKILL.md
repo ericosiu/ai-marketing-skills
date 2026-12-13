@@ -1,3 +1,8 @@
+---
+name: content-internal-linking
+description: Plan and audit contextual internal links with verified destinations, anchors and canonical ownership, in plan mode before drafting and audit-repair mode on final copy. Use when adding or checking internal links in content.
+---
+
 # Content Internal Linking — Portable Mirror
 
 Use `plan` mode before drafting and `audit-repair` on final copy.

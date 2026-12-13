@@ -28,7 +28,7 @@ If using `seo-ops` skill directly:
 python3 seo-ops/gsc_auth.py
 ```
 
-Or connect via [Single Brain Gateway](https://gateway.singlebrain.com/mcp?sg_template=seo-ops&utm_source=github&utm_medium=automation&utm_campaign=decay-check).
+Or connect via [Single Brain Gateway](https://gateway.singlebrain.com/?sg_template=seo-ops&utm_source=github&utm_medium=automation&utm_campaign=decay-check).
 
 ### 2. Create the Automation Script
 
@@ -186,7 +186,7 @@ Weekly report showing:
 
 ## Connect to Live Data
 
-Use the [Single Brain Gateway](https://gateway.singlebrain.com/mcp?sg_template=seo-ops&utm_source=github&utm_medium=automation&utm_campaign=decay-check) to connect Google Search Console and analytics.
+Use the [Single Brain Gateway](https://gateway.singlebrain.com/?sg_template=seo-ops&utm_source=github&utm_medium=automation&utm_campaign=decay-check) to connect Google Search Console and analytics.
 
 ---
 

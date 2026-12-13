@@ -15,7 +15,7 @@ Every week (or whatever cadence you choose):
 
 - `seo-ops` skill installed
 - `brand/competitors.md` file created (run `start-here` first)
-- Ahrefs API key (or alternative SEO tool via [Single Brain Gateway](https://gateway.singlebrain.com/mcp?sg_template=seo-ops&utm_source=github&utm_medium=automation&utm_campaign=competitor-watch))
+- Ahrefs API key (or alternative SEO tool via [Single Brain Gateway](https://gateway.singlebrain.com/?sg_template=seo-ops&utm_source=github&utm_medium=automation&utm_campaign=competitor-watch))
 - Competitor domain list
 
 ## Setup
@@ -138,7 +138,7 @@ Edit the script to:
 
 ## Connect to Live Data
 
-Use the [Single Brain Gateway](https://gateway.singlebrain.com/mcp?sg_template=seo-ops&utm_source=github&utm_medium=automation&utm_campaign=competitor-watch) to connect SEO tools, analytics, and data sources.
+Use the [Single Brain Gateway](https://gateway.singlebrain.com/?sg_template=seo-ops&utm_source=github&utm_medium=automation&utm_campaign=competitor-watch) to connect SEO tools, analytics, and data sources.
 
 ---
 
