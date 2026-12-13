@@ -2,13 +2,23 @@
 
 Get found in AI search (AEO/SEO) and turn it into pipeline. These are open-source skills for Claude Code, Codex, Cursor, and OpenClaw.
 
-## Install
+**Install:**
 
 ```bash
 npx skills add ericosiu/ai-marketing-skills
 ```
 
 Needs Node.js 22.20 or later.
+
+**Claude Code Plugin:** Use `/plugin marketplace add ericosiu/ai-marketing-skills` then `/plugin install ai-marketing-skills` in Claude Code.
+
+## Install Options
+
+**NPX Command (all agents)**
+
+```bash
+npx skills add ericosiu/ai-marketing-skills
+```
 
 Install for multiple agents at once:
 
@@ -24,67 +34,75 @@ npx skills add ericosiu/ai-marketing-skills -s seo-ops
 
 Want a team to run these skills for you? Single Grain or Single Brain can manage it: [talk to us](https://www.singlegrain.com/contact-us/?utm_source=github&utm_medium=skill&utm_campaign=managed&utm_content=readme)
 
-## Manual Install (No Node.js)
+## Start Here
 
-```bash
-git clone https://github.com/ericosiu/ai-marketing-skills
-```
+New to these skills? Run `start-here` first. It reads your website, writes shared brand files (voice, offer, audience, competitors) that every other skill reuses, and recommends which skill to run next.
 
-| Agent | Project Install | User Install |
-|-------|----------------|--------------|
-| **Claude Code** | `mkdir -p .claude/skills && cp -R ai-marketing-skills/seo-ops .claude/skills/seo-ops` | `~/.claude/skills/seo-ops` |
-| **Codex** | `mkdir -p .agents/skills && cp -R ai-marketing-skills/seo-ops .agents/skills/seo-ops` | `~/.agents/skills/seo-ops` |
-| **Cursor** | Same as Codex; `.cursor/skills/seo-ops` also loads | `~/.cursor/skills/seo-ops` |
-| **OpenClaw** | `openclaw skills install ./ai-marketing-skills/seo-ops` | `./ai-marketing-skills/scripts/install-openclaw.sh` installs all skills. Also: `~/.openclaw/skills/` |
+| Skill | Description | Connect |
+|-------|-------------|---------|
+| [start-here](start-here/) | Write shared brand files from your site and reviews, then recommend which skill to run next for your marketing goals. | [Connect](https://gateway.singlebrain.com/?sg_template=start-here&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 
-A skill is a directory: copy the directory, not just the SKILL.md file.
+## Get Found
 
-For reimagine-work, the skill folder is `reimagine-work/skills/reimagine-work`.
-
-## OpenClaw Warning
-
-Do not run `openclaw skills install git:ericosiu/ai-marketing-skills`. That command needs a SKILL.md at the repo root, and this repo holds many skills in folders. Use the npx command above or the script at `./ai-marketing-skills/scripts/install-openclaw.sh`.
-
-## Get found and get pipeline
-
-The core AI search and pipeline generation skills:
+Find your audience before they find your competitors. SEO, AEO, content intelligence.
 
 | Skill | Description | Connect |
 |-------|-------------|---------|
 | [seo-ops](seo-ops/) | Find keywords your competitors missed. Content attack briefs, GSC optimizer, trend scout with AI-powered SEO operations. | [Connect](https://gateway.singlebrain.com/?sg_template=seo-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [outbound-engine](outbound-engine/) | ICP definition to emails in inbox, fully automated. Cold outbound optimizer, lead pipeline, competitive monitor. | [Connect](https://gateway.singlebrain.com/?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [lead-dossier](lead-dossier/) | Research and enrich leads with verified contact data, company intel, and relationship mapping. B2B prospecting and enrichment. | [Connect](https://gateway.singlebrain.com/?sg_template=lead-dossier&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [sales-pipeline](sales-pipeline/) | Turn anonymous website visitors into qualified pipeline. RB2B router, deal resurrector, trigger prospector, ICP learner. | [Connect](https://gateway.singlebrain.com/?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [conversion-ops](conversion-ops/) | AI-powered CRO: landing page audits, conversion scoring, survey segmentation, and lead magnet generation from survey data. | [Connect](https://gateway.singlebrain.com/?sg_template=conversion-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [revenue-intelligence](revenue-intelligence/) | Prove content ROI and turn sales calls into strategy. Gong insight pipeline, revenue attribution, client report generator. | [Connect](https://gateway.singlebrain.com/?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [growth-engine](growth-engine/) | Autonomous marketing experiments that run, measure, and optimize themselves. Experiment engine, pacing alerts, weekly scorecard. | [Connect](https://gateway.singlebrain.com/?sg_template=growth-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [content-ops](content-ops/) | Use when you need expert panel scoring to improve content quality before publishing. Auto-assembled expert panels with iterative feedback loops. | [Connect](https://gateway.singlebrain.com/?sg_template=content-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [content-eval](content-eval/) | Generate and score content ideas using an expert panel. Pull from transcripts, meetings, competitors, and trends to produce a ranked content menu. | [Connect](https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [page-gap-rebuild](page-gap-rebuild/) | Systematic content upgrade method: build coverage matrices from top results and AI answers, identify gaps, rebuild with first-party evidence, and score blind old vs new. | [Connect](https://gateway.singlebrain.com/?sg_template=page-gap-rebuild&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [x-longform-post](x-longform-post/) | Write X articles that sound human with a 24-pattern AI slop detector. Post writer, humanizer checklist, ASCII diagrams. | [Connect](https://gateway.singlebrain.com/?sg_template=x-longform-post&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [social-post-carousel](social-post-carousel/) | Turn post text into consistent, brand-neutral square cards. Paragraph planning, fixed type, local PNG renderer. | [Connect](https://gateway.singlebrain.com/?sg_template=social-post-carousel&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [growth-signal-charts](growth-signal-charts/) | Turn original content and measured audience signals into cited social charts. Content spikes, recent research, desk edition. | [Connect](https://gateway.singlebrain.com/?sg_template=growth-signal-charts&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 
-## Skills that support the job
+## Get Chosen
 
-Content creation, sales intelligence, and automation skills:
+Turn visitors into leads. Conversion optimization, landing pages, lead magnets.
 
 | Skill | Description | Connect |
 |-------|-------------|---------|
-| [content-ops](content-ops/) | Use when you need expert panel scoring to improve content quality before publishing. Auto-assembled expert panels with iterative feedback loops. | [Connect](https://gateway.singlebrain.com/?sg_template=content-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [content-eval](content-eval/) | Generate and score content ideas using an expert panel. Pull from transcripts, meetings, competitors, and trends to produce a ranked content menu. | [Connect](https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [page-gap-rebuild](page-gap-rebuild/) | Systematic content upgrade method: build coverage matrices from top results and AI answers, identify gaps, rebuild with first-party evidence, and score blind old vs new. | — |
-| [closed-loop-analytics-upgrade](closed-loop-analytics-upgrade/) | Modernize legacy analytics implementations to GA4 and current best practices. Audit, migrate, validate. | [Connect](https://gateway.singlebrain.com/?sg_template=closed-loop-analytics-upgrade&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [sales-playbook](sales-playbook/) | Use when preparing sales calls, building tiered pricing proposals, or analyzing deal structure. Value-based pricing framework and call analyzer. | [Connect](https://gateway.singlebrain.com/?sg_template=sales-playbook&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [relationship-intelligence](relationship-intelligence/) | Consolidate lead feeds, verified prior touches, and five independent opportunity lanes. Identity reconciliation, touch attribution. | [Connect](https://gateway.singlebrain.com/?sg_template=relationship-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [event-research-follow-up](event-research-follow-up/) | Research events, qualify evidence-backed leads, and execute only approved follow-up with delivery ledgers and reply outcomes. | [Connect](https://gateway.singlebrain.com/?sg_template=event-research-follow-up&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [autoresearch](autoresearch/) | Karpathy-inspired optimization loops for conversion content. Generate variants, score with expert panel, evolve winners. | [Connect](https://gateway.singlebrain.com/?sg_template=autoresearch&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [growth-signal-charts](growth-signal-charts/) | Turn original content and measured audience signals into cited social charts. Content spikes, recent research, desk edition. | [Connect](https://gateway.singlebrain.com/?sg_template=growth-signal-charts&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [manychat-ig-lead-magnet](manychat-ig-lead-magnet/) | Newsletter-signup-gated resources with explicit consent, attribution, and advisory lead triage. Post/story triggers, five-lane fit. | [Connect](https://gateway.singlebrain.com/?sg_template=manychat-ig-lead-magnet&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [proactive-helpfulness](proactive-helpfulness/) | Prioritize useful lead follow-ups and relationship commitments with verified evidence. Cross-channel reconciliation, approval gates. | [Connect](https://gateway.singlebrain.com/?sg_template=proactive-helpfulness&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [personal-strategic-signal-intelligence](personal-strategic-signal-intelligence/) | Turn private reading, bookmarks, notes, and applied work into source-grounded decision intelligence. Attention drift, decision court. | [Connect](https://gateway.singlebrain.com/?sg_template=personal-strategic-signal-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [x-longform-post](x-longform-post/) | Write X articles that sound human with a 24-pattern AI slop detector. Post writer, humanizer checklist, ASCII diagrams. | [Connect](https://gateway.singlebrain.com/?sg_template=x-longform-post&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
-| [social-post-carousel](social-post-carousel/) | Turn post text into consistent, brand-neutral square cards. Paragraph planning, fixed type, local PNG renderer. | [Connect](https://gateway.singlebrain.com/?sg_template=social-post-carousel&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [conversion-ops](conversion-ops/) | AI-powered CRO: landing page audits, conversion scoring, survey segmentation, and lead magnet generation from survey data. | [Connect](https://gateway.singlebrain.com/?sg_template=conversion-ops&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [sales-pipeline](sales-pipeline/) | Turn anonymous website visitors into qualified pipeline. RB2B router, deal resurrector, trigger prospector, ICP learner. | [Connect](https://gateway.singlebrain.com/?sg_template=sales-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 | [clone-site](clone-site/) | Clone any website into a pixel-perfect Next.js replica. Reverse-engineer design, extract assets, rebuild section by section. | [Connect](https://gateway.singlebrain.com/?sg_template=clone-site&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 | [deck-generator](deck-generator/) | Generate AI-powered slide decks with consistent visual styles in minutes. Image generation and Google Slides builder. | [Connect](https://gateway.singlebrain.com/?sg_template=deck-generator&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [manychat-ig-lead-magnet](manychat-ig-lead-magnet/) | Newsletter-signup-gated resources with explicit consent, attribution, and advisory lead triage. Post/story triggers, five-lane fit. | [Connect](https://gateway.singlebrain.com/?sg_template=manychat-ig-lead-magnet&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 
-## Video and audio
+## Get the Meeting
 
-Video content creation, analysis, and production workflows:
+Reach decision makers. Cold outbound, prospecting, lead research.
+
+| Skill | Description | Connect |
+|-------|-------------|---------|
+| [outbound-engine](outbound-engine/) | ICP definition to emails in inbox, fully automated. Cold outbound optimizer, lead pipeline, competitive monitor. | [Connect](https://gateway.singlebrain.com/?sg_template=outbound-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [lead-dossier](lead-dossier/) | Research and enrich leads with verified contact data, company intel, and relationship mapping. B2B prospecting and enrichment. | [Connect](https://gateway.singlebrain.com/?sg_template=lead-dossier&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [relationship-intelligence](relationship-intelligence/) | Consolidate lead feeds, verified prior touches, and five independent opportunity lanes. Identity reconciliation, touch attribution. | [Connect](https://gateway.singlebrain.com/?sg_template=relationship-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [event-research-follow-up](event-research-follow-up/) | Research events, qualify evidence-backed leads, and execute only approved follow-up with delivery ledgers and reply outcomes. | [Connect](https://gateway.singlebrain.com/?sg_template=event-research-follow-up&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [proactive-helpfulness](proactive-helpfulness/) | Prioritize useful lead follow-ups and relationship commitments with verified evidence. Cross-channel reconciliation, approval gates. | [Connect](https://gateway.singlebrain.com/?sg_template=proactive-helpfulness&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+
+## Close
+
+Win deals. Sales intelligence, call analysis, pricing, proposals.
+
+| Skill | Description | Connect |
+|-------|-------------|---------|
+| [revenue-intelligence](revenue-intelligence/) | Prove content ROI and turn sales calls into strategy. Gong insight pipeline, revenue attribution, client report generator. | [Connect](https://gateway.singlebrain.com/?sg_template=revenue-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [sales-playbook](sales-playbook/) | Use when preparing sales calls, building tiered pricing proposals, or analyzing deal structure. Value-based pricing framework and call analyzer. | [Connect](https://gateway.singlebrain.com/?sg_template=sales-playbook&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+
+## Keep and Grow
+
+Retain and expand. Customer intelligence, upsells, analytics, experiments.
+
+| Skill | Description | Connect |
+|-------|-------------|---------|
+| [growth-engine](growth-engine/) | Autonomous marketing experiments that run, measure, and optimize themselves. Experiment engine, pacing alerts, weekly scorecard. | [Connect](https://gateway.singlebrain.com/?sg_template=growth-engine&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [closed-loop-analytics-upgrade](closed-loop-analytics-upgrade/) | Modernize legacy analytics implementations to GA4 and current best practices. Audit, migrate, validate. | [Connect](https://gateway.singlebrain.com/?sg_template=closed-loop-analytics-upgrade&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [autoresearch](autoresearch/) | Karpathy-inspired optimization loops for conversion content. Generate variants, score with expert panel, evolve winners. | [Connect](https://gateway.singlebrain.com/?sg_template=autoresearch&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+| [personal-strategic-signal-intelligence](personal-strategic-signal-intelligence/) | Turn private reading, bookmarks, notes, and applied work into source-grounded decision intelligence. Attention drift, decision court. | [Connect](https://gateway.singlebrain.com/?sg_template=personal-strategic-signal-intelligence&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
+
+## Video and Audio
+
+Create, analyze, and repurpose video and podcast content.
 
 | Skill | Description | Connect |
 |-------|-------------|---------|
@@ -108,9 +126,9 @@ Video content creation, analysis, and production workflows:
 | [video-clip-pipeline](video-clip-pipeline/) | Extract, score, and package clips from long-form video. Moment finder, clip validator, batch processor. | [Connect](https://gateway.singlebrain.com/?sg_template=video-clip-pipeline&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 | [trial-reel-distribution](trial-reel-distribution/) | Distribute trial video content across platforms with approval gates and performance tracking. Multi-platform scheduler. | [Connect](https://gateway.singlebrain.com/?sg_template=trial-reel-distribution&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 
-## Finance, team and factory
+## Team and Operations
 
-Operations, team management, and automation infrastructure:
+Manage people, finances, and automation infrastructure.
 
 | Skill | Description | Connect |
 |-------|-------------|---------|
@@ -122,13 +140,26 @@ Operations, team management, and automation infrastructure:
 | [reimagine-work](reimagine-work/) | Weekly Elon-algorithm pass over an agent fleet plus a shadow owner judge that stops asking the founder things already answered. | [Connect](https://gateway.singlebrain.com/?sg_template=reimagine-work&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 | [sidebar-prioritizer](sidebar-prioritizer/) | Reset Codex sidebar priorities and label tasks by work category and inactivity. P0-P4 priorities, B7 age markers. | [Connect](https://gateway.singlebrain.com/?sg_template=sidebar-prioritizer&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills) |
 
-## Starter kits
+## Starter Kits
 
-Project templates and scaffolding:
+Project templates and scaffolding.
 
 | Skill | Description | Connect |
 |-------|-------------|---------|
 | [content-os-portable-starter](content-os-portable-starter/) | Bootstrap a vendor-neutral, draft-first content control loop. Config schema, approval gates, connector matrix, readback templates. | Not an installable skill |
+
+## Automations
+
+Ready-made scheduled jobs that run existing skills on autopilot. Weekly competitor watch, AI citation monitoring, SEO decay checks, pipeline digests, and content repurposing.
+
+See [automations/](automations/) for setup instructions.
+
+## Found in the Work
+
+Single Grain has used these skills to:
+- <!-- TODO: Eric to add proof point -->
+- <!-- TODO: Eric to add proof point -->
+- <!-- TODO: Eric to add proof point -->
 
 ## Single Brain Gateway
 
@@ -139,6 +170,27 @@ Sign up (people): https://gateway.singlebrain.com/?utm_source=github&utm_medium=
 MCP endpoint (agents, AddMcpServer): https://gateway.singlebrain.com/mcp?utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills
 
 Single Brain Gateway connects AI agents to your marketing and sales stack without exposing API keys.
+
+## Manual Install (No Node.js)
+
+```bash
+git clone https://github.com/ericosiu/ai-marketing-skills
+```
+
+| Agent | Project Install | User Install |
+|-------|----------------|--------------|
+| **Claude Code** | `mkdir -p .claude/skills && cp -R ai-marketing-skills/seo-ops .claude/skills/seo-ops` | `~/.claude/skills/seo-ops` |
+| **Codex** | `mkdir -p .agents/skills && cp -R ai-marketing-skills/seo-ops .agents/skills/seo-ops` | `~/.agents/skills/seo-ops` |
+| **Cursor** | Same as Codex; `.cursor/skills/seo-ops` also loads | `~/.cursor/skills/seo-ops` |
+| **OpenClaw** | `openclaw skills install ./ai-marketing-skills/seo-ops` | `./ai-marketing-skills/scripts/install-openclaw.sh` installs all skills. Also: `~/.openclaw/skills/` |
+
+A skill is a directory: copy the directory, not just the SKILL.md file.
+
+For reimagine-work, the skill folder is `reimagine-work/skills/reimagine-work`.
+
+## OpenClaw Warning
+
+Do not run `openclaw skills install git:ericosiu/ai-marketing-skills`. That command needs a SKILL.md at the repo root, and this repo holds many skills in folders. Use the npx command above or the script at `./ai-marketing-skills/scripts/install-openclaw.sh`.
 
 ## Python Script Usage
 
@@ -151,5 +203,7 @@ Some skills include Python scripts for standalone use. Each skill README lists i
 MIT License. Use these however you want.
 
 ---
+
+Built by [Single Grain](https://www.singlegrain.com/?utm_source=github&utm_medium=skill&utm_campaign=footer&utm_content=readme). Want a team to run this for you? Single Grain or Single Brain can manage it.
 
 *Star this repo if you find it useful. It helps others discover these tools.*

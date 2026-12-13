@@ -50,7 +50,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Top-level entries that are not skills (mirrors tests/test_repo_contract.py TOOLING_DIRS)
 TOOLING = {
     "eval", "security", "telemetry", "tests", "scripts", "templates", "skills", ".git", ".github", ".gitignore",
-    ".cursor", ".cursor-plugin", "node_modules", "__pycache__",
+    ".cursor", ".cursor-plugin", ".claude-plugin", "brand", "automations", "node_modules", "__pycache__",
 }
 NO_SKILL_ALLOWLIST = {"content-os-portable-starter"}  # README only, no SKILL.md
 # Files never scanned (they contain the patterns on purpose) or never edited (hash-pinned)
