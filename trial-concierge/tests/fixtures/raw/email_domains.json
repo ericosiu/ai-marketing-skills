@@ -1,0 +1,12 @@
+{
+ "acct_fx_never": "acme.example",
+ "acct_fx_never2": "northwind.example",
+ "acct_fx_connected": "globex.example",
+ "acct_fx_silent": "initech.example",
+ "acct_fx_silent2": "umbrella.example",
+ "acct_fx_freemail": "gmail.com",
+ "acct_fx_active": "hooli.example",
+ "acct_fx_lapsed": "vandelay.example",
+ "acct_fx_old": "stark.example",
+ "acct_fx_today": "wayne.example"
+}
