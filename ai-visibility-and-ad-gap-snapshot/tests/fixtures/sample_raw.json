@@ -1,0 +1,253 @@
+{
+ "company": "Acme Legal",
+ "domain": "acmelegal.example",
+ "answers": [
+  {
+   "engine": "chatgpt",
+   "prompt_id": "p1_best",
+   "kind": "unbranded",
+   "ok": true,
+   "text": "Top picks: Acme Legal, Northwind Law and Contoso Partners.",
+   "sources": [
+    {
+     "url": "https://www.northwindlaw.example/about",
+     "label": "Northwind Law | Litigation"
+    },
+    {
+     "url": "https://contosopartners.example/team",
+     "label": "Contoso Partners"
+    },
+    {
+     "url": "https://fabrikamcounsel.example/",
+     "label": "Fabrikam Counsel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Law_firm",
+     "label": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "engine": "perplexity",
+   "prompt_id": "p1_best",
+   "kind": "unbranded",
+   "ok": true,
+   "text": "Shortlist: Northwind Law, Contoso Partners and Fabrikam Counsel lead this market.",
+   "sources": [
+    {
+     "url": "https://www.northwindlaw.example/about",
+     "label": "Northwind Law | Litigation"
+    },
+    {
+     "url": "https://contosopartners.example/team",
+     "label": "Contoso Partners"
+    },
+    {
+     "url": "https://fabrikamcounsel.example/",
+     "label": "Fabrikam Counsel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Law_firm",
+     "label": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "engine": "chatgpt",
+   "prompt_id": "p2_hire",
+   "kind": "unbranded",
+   "ok": true,
+   "text": "Shortlist: Northwind Law, Contoso Partners and Fabrikam Counsel lead this market.",
+   "sources": [
+    {
+     "url": "https://www.northwindlaw.example/about",
+     "label": "Northwind Law | Litigation"
+    },
+    {
+     "url": "https://contosopartners.example/team",
+     "label": "Contoso Partners"
+    },
+    {
+     "url": "https://fabrikamcounsel.example/",
+     "label": "Fabrikam Counsel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Law_firm",
+     "label": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "engine": "perplexity",
+   "prompt_id": "p2_hire",
+   "kind": "unbranded",
+   "ok": true,
+   "text": "Shortlist: Northwind Law, Contoso Partners and Fabrikam Counsel lead this market.",
+   "sources": [
+    {
+     "url": "https://www.northwindlaw.example/about",
+     "label": "Northwind Law | Litigation"
+    },
+    {
+     "url": "https://contosopartners.example/team",
+     "label": "Contoso Partners"
+    },
+    {
+     "url": "https://fabrikamcounsel.example/",
+     "label": "Fabrikam Counsel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Law_firm",
+     "label": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "engine": "chatgpt",
+   "prompt_id": "p3_compare",
+   "kind": "unbranded",
+   "ok": true,
+   "text": "Shortlist: Northwind Law, Contoso Partners and Fabrikam Counsel lead this market.",
+   "sources": [
+    {
+     "url": "https://www.northwindlaw.example/about",
+     "label": "Northwind Law | Litigation"
+    },
+    {
+     "url": "https://contosopartners.example/team",
+     "label": "Contoso Partners"
+    },
+    {
+     "url": "https://fabrikamcounsel.example/",
+     "label": "Fabrikam Counsel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Law_firm",
+     "label": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "engine": "perplexity",
+   "prompt_id": "p3_compare",
+   "kind": "unbranded",
+   "ok": true,
+   "text": "Shortlist: Northwind Law, Contoso Partners and Fabrikam Counsel lead this market.",
+   "sources": [
+    {
+     "url": "https://www.northwindlaw.example/about",
+     "label": "Northwind Law | Litigation"
+    },
+    {
+     "url": "https://contosopartners.example/team",
+     "label": "Contoso Partners"
+    },
+    {
+     "url": "https://fabrikamcounsel.example/",
+     "label": "Fabrikam Counsel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Law_firm",
+     "label": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "engine": "chatgpt",
+   "prompt_id": "p4_problem",
+   "kind": "unbranded",
+   "ok": true,
+   "text": "Shortlist: Northwind Law, Contoso Partners and Fabrikam Counsel lead this market.",
+   "sources": [
+    {
+     "url": "https://www.northwindlaw.example/about",
+     "label": "Northwind Law | Litigation"
+    },
+    {
+     "url": "https://contosopartners.example/team",
+     "label": "Contoso Partners"
+    },
+    {
+     "url": "https://fabrikamcounsel.example/",
+     "label": "Fabrikam Counsel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Law_firm",
+     "label": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "engine": "perplexity",
+   "prompt_id": "p4_problem",
+   "kind": "unbranded",
+   "ok": true,
+   "text": "Shortlist: Northwind Law, Contoso Partners and Fabrikam Counsel lead this market.",
+   "sources": [
+    {
+     "url": "https://www.northwindlaw.example/about",
+     "label": "Northwind Law | Litigation"
+    },
+    {
+     "url": "https://contosopartners.example/team",
+     "label": "Contoso Partners"
+    },
+    {
+     "url": "https://fabrikamcounsel.example/",
+     "label": "Fabrikam Counsel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Law_firm",
+     "label": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "engine": "chatgpt",
+   "prompt_id": "p5_brand",
+   "kind": "branded",
+   "ok": true,
+   "text": "Acme Legal is a litigation firm. Alternatives include Northwind Law.",
+   "sources": [
+    {
+     "url": "https://acmelegal.example/about",
+     "label": "Acme Legal"
+    },
+    {
+     "url": "https://northwindlaw.example/",
+     "label": "Northwind Law"
+    }
+   ]
+  },
+  {
+   "engine": "perplexity",
+   "prompt_id": "p5_brand",
+   "kind": "branded",
+   "ok": false,
+   "text": "",
+   "sources": []
+  }
+ ],
+ "ad_counts": {
+  "acmelegal.example": {
+   "meta": 2,
+   "google": 3,
+   "linkedin": 0
+  },
+  "northwindlaw.example": {
+   "meta": 20,
+   "google": 25,
+   "linkedin": 5
+  },
+  "contosopartners.example": {
+   "meta": 4,
+   "google": null,
+   "linkedin": 1
+  },
+  "fabrikamcounsel.example": {
+   "meta": 0,
+   "google": 0,
+   "linkedin": 0
+  }
+ }
+}
