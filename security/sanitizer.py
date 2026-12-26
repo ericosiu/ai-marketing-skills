@@ -169,9 +169,12 @@ def is_allowed(line: str, text: str, begin: int, label: str, allow_patterns: lis
         if label == "EMAIL":
             if ap.startswith("@") and text.endswith(ap):
                 return True
+        elif label == "URL_CREDENTIALS":
+            # This regex runs to the next space, so one match can hold a second URL after a comma.
+            url = text if text.startswith(ap) else text.partition("://")[2] if ap.endswith("@") else ""
+            if url.startswith(ap) and "@" not in url[len(ap):]:
+                return True
         elif text.startswith(ap):
-            return True
-        elif label == "URL_CREDENTIALS" and ap.endswith("@") and text.partition("://")[2].startswith(ap):
             return True
     return False
 

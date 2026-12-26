@@ -60,6 +60,15 @@ class TestAllowIsPerMatch(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertEqual(found(line), [])
 
+    def test_allowed_url_does_not_hide_a_second_one_in_the_same_match(self):
+        ok = "https://user:pass" + AT + "host.com/a"
+        bad = "https://real:FAKEFAKE" + AT + "not-allowed.invalid"
+        for sep in [",", ";", "|", '","']:
+            for line in [ok + sep + bad, bad + sep + ok, ok + sep + bad.partition("://")[2]]:
+                for allow in [ALLOW, ALLOW + ["https://user:pass" + AT + "host.com"]]:
+                    with self.subTest(line=line):
+                        self.assertIn("URL_CREDENTIALS", [label for label, _ in found(line, allow)])
+
     def test_allowed_phrase_longer_than_the_match(self):
         line = "Dr" + ". Fake Person Example"
         config = {"person_blocklist": ["Fake Person"]}
