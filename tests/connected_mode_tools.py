@@ -34,7 +34,9 @@ ROOT_GLOBS = [
 API_PATH = os.environ.get("GATEWAY_TOOLS_API_PATH", "")
 SECTION_RE = re.compile(r"^## Connected mode\n(.*?)(?=^## |\Z)", re.M | re.S)
 TOOL_RE = re.compile(r"`([a-z][a-z0-9_]*)`")
-RECORD_RE = re.compile(r"^  ([a-z][a-z0-9_]*): \{", re.M)
+# A record is an object literal or a call to a builder such as namedScrapeCreators().
+RECORD_RE = re.compile(r"^  ([a-z][a-z0-9_]*): (?:\{|([A-Za-z]\w*)\()", re.M)
+BUILDER_RE = re.compile(r"^function (\w+)\(.*?^\}", re.M | re.S)
 PRICE_RE = re.compile(r"price:\s*\{[^}]*mode:\s*'(\w+)'", re.S)
 MARK_OK = {"free", "paid, uses credits"}
 OPENER = (
@@ -81,10 +83,12 @@ def mark_for(mode):
 
 def catalog_from(text):
     records = list(RECORD_RE.finditer(text))
+    builders = {m.group(1): PRICE_RE.search(m.group(0)) for m in BUILDER_RE.finditer(text)}
     catalog = {}
     for index, record in enumerate(records):
         end = records[index + 1].start() if index + 1 < len(records) else len(text)
-        price = PRICE_RE.search(text[record.end():end])
+        builder = record.group(2)
+        price = builders.get(builder) if builder else PRICE_RE.search(text[record.end():end])
         catalog[record.group(1)] = price.group(1) if price else None
     return catalog
 
