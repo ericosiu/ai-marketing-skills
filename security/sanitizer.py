@@ -144,16 +144,39 @@ def is_import_line(line: str) -> bool:
 
 
 class Finding:
-    __slots__ = ("label", "match", "line_num", "line")
+    __slots__ = ("label", "match", "line_num", "line", "start")
 
-    def __init__(self, label: str, match: str, line_num: int, line: str):
+    def __init__(self, label: str, match: str, line_num: int, line: str, start: int):
         self.label = label
         self.match = match
         self.line_num = line_num
         self.line = line
+        self.start = start
 
     def __repr__(self) -> str:
         return f"[{self.label}] line {self.line_num}: {self.match!r}"
+
+
+def is_allowed(line: str, text: str, begin: int, label: str, allow_patterns: list[str]) -> bool:
+    """Allow the match, not the line: it sits inside an allow entry or starts with one; emails only inside one or by "@domain"."""
+    end = begin + len(text)
+    for ap in filter(None, allow_patterns):
+        start = line.find(ap)
+        while start != -1:
+            if start <= begin and end <= start + len(ap):
+                return True
+            start = line.find(ap, start + 1)
+        if label == "EMAIL":
+            if ap.startswith("@") and text.endswith(ap):
+                return True
+        elif label == "URL_CREDENTIALS":
+            # This regex runs to the next space, so one match can hold a second URL after a comma.
+            url = text if text.startswith(ap) else text.partition("://")[2] if ap.endswith("@") else ""
+            if url.startswith(ap) and "@" not in url[len(ap):]:
+                return True
+        elif text.startswith(ap):
+            return True
+    return False
 
 
 def scan_line(
@@ -169,31 +192,29 @@ def scan_line(
     if is_import_line(line):
         return []
 
-    # Skip lines matching allow_patterns
-    if allow_patterns:
-        for ap in allow_patterns:
-            if ap in line:
-                return []
-
     findings: list[Finding] = []
+
+    def add(label: str, m: re.Match) -> None:
+        if not is_allowed(line, m.group(), m.start(), label, allow_patterns or []):
+            findings.append(Finding(label, m.group(), line_num, line.rstrip(), m.start()))
 
     for label, ph_bracket, ph_redacted, pat in compiled_patterns:
         for m in pat.finditer(line):
-            findings.append(Finding(label, m.group(), line_num, line.rstrip()))
+            add(label, m)
 
     # Company blocklist
     for cpat, ph_bracket, ph_redacted in company_patterns:
         for m in cpat.finditer(line):
-            findings.append(Finding("COMPANY", m.group(), line_num, line.rstrip()))
+            add("COMPANY", m)
 
     # Person blocklist
     for ppat, ph_bracket, ph_redacted in person_patterns:
         for m in ppat.finditer(line):
-            findings.append(Finding("PERSON", m.group(), line_num, line.rstrip()))
+            add("PERSON", m)
 
     # Person-name heuristic
     for m in PERSON_NAME_PATTERN.finditer(line):
-        findings.append(Finding("PERSON", m.group(), line_num, line.rstrip()))
+        add("PERSON", m)
 
     return findings
 
@@ -305,15 +326,27 @@ def sanitize_file(
         findings.extend(line_findings)
 
         if line_findings and not is_import_line(line):
-            # Replace matches (longest first to avoid partial replacements)
-            matches = sorted(
-                [(f.match, f.label) for f in line_findings],
-                key=lambda x: len(x[0]),
-                reverse=True,
-            )
-            for match_text, label in matches:
+            # Redact every copy of a flagged value, also one the regex misses
+            # (glued to letters), but not a copy that is allowed.
+            # Dicts, not sets: the first label found wins when two cover one span.
+            hits = dict.fromkeys((f.start, f.match, f.label) for f in line_findings)
+            for value, label in dict.fromkeys((f.match, f.label) for f in line_findings if f.match):
+                at = line.find(value)
+                while at != -1:
+                    if not is_allowed(line, value, at, label, allow_patterns or []):
+                        hits[(at, value, label)] = None
+                    at = line.find(value, at + 1)
+            # By position. Overlapping matches merge into one span.
+            spans: list[list] = []
+            for start, value, label in sorted(hits, key=lambda h: (h[0], -len(h[1]))):
+                end = start + len(value)
+                if spans and start < spans[-1][1]:
+                    spans[-1][1] = max(spans[-1][1], end)
+                else:
+                    spans.append([start, end, label])
+            for start, end, label in reversed(spans):
                 placeholder = get_placeholder(label, placeholder_format)
-                line = line.replace(match_text, placeholder)
+                line = line[:start] + placeholder + line[end:]
 
         new_lines.append(line)
 
