@@ -28,9 +28,9 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 | SEO readback | `run_gsc_query`, `run_ga4_report` | free |
 | Revenue readback | `hubspot_search_deals`, `gong_list_calls`, `instantly_get_campaign_analytics` | free |
 | X | `x_search_posts` | paid, uses credits |
-| YouTube views, likes and comments only (`youtube_my_videos` 3 units, `youtube_get_video_details` 1 unit) | `youtube_my_videos`, `youtube_get_video_details` | free |
+| YouTube public views, likes and comments only | `scrapecreators_youtube_channel_videos`, `scrapecreators_youtube_channel_shorts`, `scrapecreators_youtube_video` | paid, uses credits |
 
-CTR, retention and watch time are not available.
+The `scrapecreators_youtube_*` tools are not in the tool list. Find them with `search_tools` and run them with `call_tool`. They read public data by channel handle or video link, not through your YouTube account. Publish dates in the channel lists are approximate, so take the date of a video near the edge of a window from `scrapecreators_youtube_video`. CTR, retention and watch time are not available; read those in YouTube Studio.
 
 If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=closed-loop-analytics-upgrade&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=closed-loop-analytics-upgrade (for agents).
 

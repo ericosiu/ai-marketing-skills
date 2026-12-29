@@ -20,12 +20,15 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 | Step | Gateway tool | Mark |
 | --- | --- | --- |
-| Resolve an @handle (1 unit, cheaper than search) | `youtube_get_channel` | free |
-| Uploads (2 units) | `youtube_get_channel_videos` | free |
-| Outlier detail (1 unit) | `youtube_get_video_details` | free |
-| Topic search (100 units, use sparingly) | `youtube_search_videos` | free |
+| Resolve an @handle | `scrapecreators_youtube_channel` | paid, uses credits |
+| Videos, one page per call | `scrapecreators_youtube_channel_videos` | paid, uses credits |
+| Shorts, one page per call | `scrapecreators_youtube_channel_shorts` | paid, uses credits |
+| Outlier detail and exact publish date, by video link | `scrapecreators_youtube_video` | paid, uses credits |
+| Topic search | `scrapecreators_youtube_video_search` | paid, uses credits |
 
-Do not run the handle step in `analyze.py`. `resolve_channel` uses search.list (100 units). Resolve handles with `youtube_get_channel` (1 unit) instead.
+The `scrapecreators_youtube_*` tools are not in the tool list. Find them with `search_tools` and run them with `call_tool`.
+
+Without your own key, `analyze.py` cannot run. Compute the multiplier from these results as described under Output Interpretation. Publish dates in the channel video list are approximate, so check any video near the edge of the date window with `scrapecreators_youtube_video`. With your own key, let `analyze.py` do every step, including the handle lookup.
 
 If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=yt-competitive-analysis&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=yt-competitive-analysis (for agents).
 

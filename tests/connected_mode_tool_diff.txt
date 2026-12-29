@@ -1,5 +1,5 @@
 catalog: /tmp/gateway-tools.ts
-tools.ts records: 280
+tools.ts records: 349
 skills: 14
 distinct tool ids: 62
 
@@ -10,12 +10,12 @@ sales-pipeline (10): hubspot_search_deals=free, hubspot_list_recent_deals=free, 
 commenter-talent-scan (9): jev_evaluate=paid, uses credits, jev_noul=paid, uses credits, jev_choice=paid, uses credits, jev_score=paid, uses credits, apify_start_actor=paid, uses credits, apify_complete_actor=paid, uses credits, apify_instagram_search=paid, uses credits, apify_get_run_status=free, apify_get_dataset_items=free
 revenue-intelligence (9): gong_list_calls=free, gong_get_transcript=free, gong_get_call_analysis=free, run_ga4_report=free, hubspot_search_deals=free, hubspot_list_deals=free, stripe_revenue_summary=free, dataforseo_backlinks_summary=paid, uses credits, dataforseo_domain_overview=paid, uses credits
 sales-playbook (5): dataforseo_domain_overview=paid, uses credits, dataforseo_domain_competitors=paid, uses credits, dataforseo_ranked_keywords=paid, uses credits, gong_get_transcript=free, llm_chat=paid, uses credits
-yt-competitive-analysis (4): youtube_get_channel=free, youtube_get_channel_videos=free, youtube_get_video_details=free, youtube_search_videos=free
-content-eval (9): youtube_get_channel=free, youtube_get_channel_videos=free, youtube_get_video_details=free, youtube_search_videos=free, apify_reddit_search=paid, uses credits, dataforseo_keyword_volume=paid, uses credits, gong_list_calls=free, gong_get_call_analysis=free, google_calendar_list_events=free
+yt-competitive-analysis (5): scrapecreators_youtube_channel=paid, uses credits, scrapecreators_youtube_channel_videos=paid, uses credits, scrapecreators_youtube_channel_shorts=paid, uses credits, scrapecreators_youtube_video=paid, uses credits, scrapecreators_youtube_video_search=paid, uses credits
+content-eval (10): scrapecreators_youtube_channel=paid, uses credits, scrapecreators_youtube_channel_videos=paid, uses credits, scrapecreators_youtube_channel_shorts=paid, uses credits, scrapecreators_youtube_video=paid, uses credits, scrapecreators_youtube_video_search=paid, uses credits, apify_reddit_search=paid, uses credits, dataforseo_keyword_volume=paid, uses credits, gong_list_calls=free, gong_get_call_analysis=free, google_calendar_list_events=free
 monday-reel-ideas (5): scrapecreators_search_endpoints=free, scrapecreators_call=paid, uses credits, x_recent_posts=paid, uses credits, x_search_posts=paid, uses credits, jev_score=paid, uses credits
 conversion-ops (3): firecrawl_scrape=paid, uses credits, run_ga4_report=free, mixpanel_query=free
 growth-engine (4): mixpanel_event_counts=free, mixpanel_query=free, run_ga4_report=free, google_sheets_read=free
-closed-loop-analytics-upgrade (8): run_gsc_query=free, run_ga4_report=free, hubspot_search_deals=free, gong_list_calls=free, instantly_get_campaign_analytics=free, x_search_posts=paid, uses credits, youtube_my_videos=free, youtube_get_video_details=free
+closed-loop-analytics-upgrade (9): run_gsc_query=free, run_ga4_report=free, hubspot_search_deals=free, gong_list_calls=free, instantly_get_campaign_analytics=free, x_search_posts=paid, uses credits, scrapecreators_youtube_channel_videos=paid, uses credits, scrapecreators_youtube_channel_shorts=paid, uses credits, scrapecreators_youtube_video=paid, uses credits
 growth-signal-charts (4): mixpanel_query=free, run_ga4_report=free, x_search_posts=paid, uses credits, google_sheets_read=free
 
 ok: 62 tool ids match tools.ts id and price.mode

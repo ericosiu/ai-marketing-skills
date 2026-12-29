@@ -990,6 +990,20 @@ class TestRepoContract(unittest.TestCase):
                     f"{rel}: invalid sg_template slug '{m.group(1)}'"
                 )
 
+    def test_24_no_removed_gateway_tools(self):
+        """Test 24: No file tells users to call a tool the Gateway has removed."""
+        removed = re.compile(
+            r'\byoutube_(my_channel|my_videos|search_videos|get_video_details|get_channel|get_channel_videos)\b'
+        )
+        found = []
+        for path in sorted(REPO_ROOT.rglob('*')):
+            if path.suffix not in {'.md', '.json', '.txt'} or '.git' in path.parts or not path.is_file():
+                continue
+            for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+                for m in removed.finditer(line):
+                    found.append(f"{path.relative_to(REPO_ROOT)}:{number}: {m.group(0)}")
+        self.assertEqual(found, [], "Removed Gateway tools are still named:\n" + "\n".join(found))
+
 
 def main():
     """Run tests and exit with appropriate code."""

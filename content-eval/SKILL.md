@@ -19,13 +19,15 @@ If the Single Brain MCP is connected (a `search_tools` tool exists), use the too
 
 | Step | Gateway tool | Mark |
 | --- | --- | --- |
-| Competitive scan: resolve an @handle (1 unit, cheaper than search), uploads (2 units), outlier detail (1 unit), topic search (100 units, use sparingly) | `youtube_get_channel`, `youtube_get_channel_videos`, `youtube_get_video_details`, `youtube_search_videos` | free |
+| Competitive scan: resolve an @handle, videos, Shorts, outlier detail, topic search | `scrapecreators_youtube_channel`, `scrapecreators_youtube_channel_videos`, `scrapecreators_youtube_channel_shorts`, `scrapecreators_youtube_video`, `scrapecreators_youtube_video_search` | paid, uses credits |
 | Reddit topics | `apify_reddit_search` | paid, uses credits |
 | Demand | `dataforseo_keyword_volume` | paid, uses credits |
 | Sales calls | `gong_list_calls`, `gong_get_call_analysis` | free |
 | Calendar | `google_calendar_list_events` | free |
 
 If not connected and the user lacks the keys, offer the sign-up link https://gateway.singlebrain.com/?sg_template=content-eval&utm_source=github&utm_medium=skill_repo&utm_campaign=ai_marketing_skills and https://gateway.singlebrain.com/llms.txt?sg_template=content-eval&workflow=reddit-content-ideas (for agents).
+
+The `scrapecreators_youtube_*` tools are not in the tool list. Find them with `search_tools` and run them with `call_tool`.
 
 `search_tools` returns matching workflows: `reddit-content-ideas`.
 
