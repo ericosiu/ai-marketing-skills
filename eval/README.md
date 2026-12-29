@@ -21,7 +21,7 @@ cp -r eval/ your-project/.claude/skills/eval/
 Or clone and symlink:
 
 ```bash
-git clone https://github.com/nichetools/ai-marketing-skills.git
+git clone https://github.com/ericosiu/ai-marketing-skills.git
 ln -s ai-marketing-skills/eval your-project/.claude/skills/eval
 ```
 

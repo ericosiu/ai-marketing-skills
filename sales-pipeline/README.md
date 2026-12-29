@@ -222,7 +222,7 @@ python3 icp_learning_analyzer.py --config data/icp-config.json
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/nichochar/ai-marketing-skills.git
+git clone https://github.com/ericosiu/ai-marketing-skills.git
 cd ai-marketing-skills/sales-pipeline
 pip install -r requirements.txt
 ```

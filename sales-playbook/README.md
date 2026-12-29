@@ -133,7 +133,7 @@ python3 pricing_pattern_library.py --quiz
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/nichochar/ai-marketing-skills.git
+git clone https://github.com/ericosiu/ai-marketing-skills.git
 cd ai-marketing-skills/sales-playbook
 pip install -r requirements.txt
 ```

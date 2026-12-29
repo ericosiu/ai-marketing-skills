@@ -227,7 +227,7 @@ python3 meeting_action_extractor.py --transcript meeting.txt --dry-run
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/singlegrain/ai-marketing-skills.git
+git clone https://github.com/ericosiu/ai-marketing-skills.git
 cd ai-marketing-skills/team-ops
 pip install -r requirements.txt
 ```
